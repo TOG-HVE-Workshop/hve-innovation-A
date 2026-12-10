@@ -1,0 +1,82 @@
+{
+  "task_id": "partner-workshop-assets",
+  "task_slug": "partner-workshop-assets",
+  "session_name": "Partner workshop assets",
+  "parent_task": null,
+  "child_tasks": [],
+  "mode": "automatic",
+  "active_phase": "Research",
+  "status": "completed",
+  "session_status": "stopped",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-12-10/partner-workshop-assets-research.md",
+    "plan": null,
+    "critique": null,
+    "changes": null,
+    "review": null
+  },
+  "documents": {
+    "research": [
+      ".copilot-tracking/research/2026-12-10/partner-workshop-assets-research.md"
+    ],
+    "plan": [],
+    "critique": [],
+    "changes": [],
+    "review": []
+  },
+  "confirmed_decisions": [
+    {
+      "decision": "Automatic session scope",
+      "status": "current",
+      "evidence": "User request: identify the most relevant HVE Core assets for a partner workshop, summarize likely workflow and agents, and identify prerequisites before role exercises. Acceptance: a source-grounded read-only summary covering those three areas. Excludes artifact implementation and production/customer-data handling."
+    },
+    {
+      "decision": "Automatic progression boundary",
+      "status": "through-review",
+      "evidence": "User selected 'Handle it end to end' for this request. This authorizes automatic progression only while needed to satisfy the stated summary request; it does not authorize unrelated implementation or publication."
+    },
+    {
+      "decision": "Research decision participation",
+      "status": "agent-owned",
+      "evidence": "Default for the confirmed automatic RPI Agent session."
+    },
+    {
+      "decision": "Planning decision participation",
+      "status": "agent-owned",
+      "evidence": "Default for the confirmed automatic RPI Agent session."
+    },
+    {
+      "decision": "Review decision participation",
+      "status": "agent-owned",
+      "evidence": "Default for the confirmed automatic RPI Agent session."
+    },
+    {
+      "decision": "Follow-up decision participation",
+      "status": "agent-owned",
+      "evidence": "Default for the confirmed automatic RPI Agent session."
+    },
+    {
+      "decision": "Subagent use",
+      "status": "auto",
+      "evidence": "No user restriction; direct reading is preferred where evidence fits this context."
+    },
+    {
+      "decision": "Planning critique",
+      "status": "standard",
+      "evidence": "Default for the first task if planning is needed."
+    },
+    {
+      "decision": "Review step",
+      "status": "run",
+      "evidence": "Default for the first task if implementation and review are needed."
+    },
+    {
+      "decision": "Research continuation",
+      "status": "no-handoff",
+      "evidence": "The requested read-only summary is complete in .copilot-tracking/research/2026-12-10/partner-workshop-assets-research.md. Planning and implementation artifacts were not requested and are not needed to satisfy the stated scope."
+    }
+  ],
+  "blockers": [],
+  "next_action": null,
+  "prioritized_follow_ups": []
+}
