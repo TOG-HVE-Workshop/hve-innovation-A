@@ -1,0 +1,279 @@
+{
+  "projectSlug": "bfsi-use-case-enhancement",
+  "raiPlanFile": ".copilot-tracking/rai-plans/bfsi-use-case-enhancement/rai-plan.md",
+  "currentPhase": 6,
+  "entryMode": "from-prd",
+  "preflight": {
+    "templates": [],
+    "assessmentContentFile": null
+  },
+  "disclaimerShownAt": "2026-12-10T07:44:12Z",
+  "noticeLog": [
+    {
+      "noticeType": "session-start-disclaimer",
+      "shownAt": "2026-12-10T07:08:42.674Z",
+      "source": ".github/skills/shared/disclaimer-language/SKILL.md",
+      "details": {
+        "phase": 1
+      }
+    },
+    {
+      "noticeType": "framework-attribution",
+      "shownAt": "2026-12-10T07:08:42.674Z",
+      "source": ".github/skills/project-planning/rai-planner/references/rai-identity.md",
+      "details": {
+        "framework": "NIST AI Risk Management Framework 1.0"
+      }
+    },
+    {
+      "noticeType": "exit-reminder",
+      "shownAt": "2026-12-10T07:44:12Z",
+      "source": ".github/skills/shared/disclaimer-language/SKILL.md",
+      "details": {
+        "phase": 6,
+        "reason": "assessment-completion",
+        "disclaimerId": "rai-full-disclaimer"
+      }
+    }
+  ],
+  "securityPlanRef": null,
+  "assessmentDepth": "comprehensive",
+  "standardsMapped": true,
+  "securityModelAnalysisStarted": true,
+  "raiThreatCount": 10,
+  "impactAssessmentGenerated": true,
+  "evidenceRegisterComplete": true,
+  "handoffGenerated": {
+    "ado": false,
+    "github": false
+  },
+  "phaseGates": {
+    "phase1": {
+      "gate": "summary-and-advance"
+    },
+    "phase2": {
+      "gate": "hard",
+      "confirmedAt": "2026-12-10T07:39:15Z"
+    },
+    "phase3": {
+      "gate": "hard",
+      "confirmedAt": "2026-12-10T07:41:31Z"
+    },
+    "phase4": {
+      "gate": "summary-and-advance"
+    },
+    "phase5": {
+      "gate": "summary-and-advance"
+    },
+    "phase6": {
+      "gate": "hard",
+      "confirmedAt": "2026-12-10T07:44:12Z"
+    }
+  },
+  "gateResults": {
+    "prohibitedUsesGate": {
+      "status": "passed",
+      "sourceFrameworks": [],
+      "notes": "User reported on 2026-12-10 that review found no prohibited or restricted category. The screening response did not identify a prohibited-use framework or legal provision; the Philippine Data Privacy Act was separately named in the use-case brief and remains unassessed. This is a user-reported result, not an independent legal determination."
+    }
+  },
+  "riskClassification": {
+    "framework": {
+      "id": "nist-ai-rmf",
+      "name": "NIST AI Risk Management Framework",
+      "version": "1.0",
+      "source": ".github/skills/rai/rai-standards/SKILL.md",
+      "replaceDefaultIndicators": false,
+      "replaceDefaultFramework": false
+    },
+    "indicators": {
+      "safety_reliability": {
+        "method": "binary",
+        "nistSource": [
+          "MS-2.5",
+          "MS-2.6"
+        ],
+        "activated": true,
+        "observation": "The user reports the system may make or trigger automated eligibility approval/denial decisions, in addition to public answers, member results, and transactions. Incorrect outcomes could affect service access; criteria, oversight, and impact are unknown.",
+        "result": true
+      },
+      "rights_fairness_privacy": {
+        "method": "categorical",
+        "nistSource": [
+          "MS-2.8",
+          "MS-2.10",
+          "MS-2.11"
+        ],
+        "activated": true,
+        "observation": "The proposal includes member-specific information and names English and Filipino interaction; data categories, privacy controls, and language-specific fairness evidence are unresolved.",
+        "result": "concern-present"
+      },
+      "security_explainability": {
+        "method": "continuous",
+        "nistSource": [
+          "MS-2.7",
+          "MS-2.9"
+        ],
+        "activated": true,
+        "observation": "The proposed RAG, Entra identity direction, and SAP/API actions raise access-control, untrusted-content, source-traceability, and action-boundary questions; controls are not implemented or verified.",
+        "result": null
+      }
+    },
+    "activatedCount": 3,
+    "riskScore": null,
+    "suggestedDepthTier": "comprehensive"
+  },
+  "runningObservations": [
+    {
+      "phase": 1,
+      "observation": "The proposed eligibility-guidance capability may influence a consequential service decision. Source authority, decision boundaries, and human oversight are unresolved; formal classification is deferred to Phase 2.",
+      "flagLevel": "concern"
+    },
+    {
+      "phase": 1,
+      "observation": "Member-specific information and transactions create privacy and access-boundary concerns. The workshop requirements call for authentication and role-based authorization, but implementation and effectiveness evidence are absent.",
+      "flagLevel": "concern"
+    },
+    {
+      "phase": 1,
+      "observation": "English and Filipino are required in the proposed experience, but language-specific quality and fairness evaluation methods and results are not supplied.",
+      "flagLevel": "noted"
+    },
+    {
+      "phase": 2,
+      "observation": "Safety and reliability indicator activated based on potential harm from incorrect answers, eligibility guidance, member results, or transaction outcomes. Likelihood and impact are not quantified.",
+      "flagLevel": "concern"
+    },
+    {
+      "phase": 2,
+      "observation": "Rights, fairness, and privacy indicator activated because member information and bilingual service are in scope; personal-data categories and language-specific evaluation evidence are unresolved.",
+      "flagLevel": "concern"
+    },
+    {
+      "phase": 2,
+      "observation": "Security and explainability indicator activated due to proposed RAG and API-integrated member actions; enforcement, source provenance, and explanations are unresolved.",
+      "flagLevel": "concern"
+    },
+    {
+      "phase": 2,
+      "observation": "The user reports that the system may make or trigger automated eligibility approval/denial decisions. This expands the earlier requirements draft, which described eligibility guidance; decision authority, criteria, human oversight, appeal, and affected population require clarification.",
+      "flagLevel": "concern"
+    },
+    {
+      "phase": 2,
+      "observation": "Member-data categories and the boundary between model reasoning and API/action execution remain unknown per user response.",
+      "flagLevel": "noted"
+    },
+    {
+      "phase": 3,
+      "observation": "The user confirmed the proposed mapping scope. The additional framework response retained NIST AI RMF 1.0 and Philippine Data Privacy Act for qualified privacy/legal review only.",
+      "flagLevel": "noted"
+    },
+    {
+      "phase": 4,
+      "observation": "Ten plausible AI-specific threats were recorded. Concern labels are provisional qualitative triage; likelihood, magnitude, and residual risk are not quantified.",
+      "flagLevel": "concern"
+    },
+    {
+      "phase": 5,
+      "observation": "No implementation or control-effectiveness evidence was supplied. Draft requirements and prototypes are not evidence that controls operate.",
+      "flagLevel": "concern"
+    }
+  ],
+  "principleTracker": {
+    "validReliable": {
+      "suggestedStatus": "not-yet-covered",
+      "mappedInPhase3": true,
+      "threatsIdentified": 3,
+      "controlsEvaluated": 0,
+      "nistSubcat": "MS-2.5",
+      "openObservations": [
+        "No model, retrieval, citation, decision, or transaction test results are supplied; evaluation data and acceptance criteria remain open."
+      ]
+    },
+    "safe": {
+      "suggestedStatus": "not-yet-covered",
+      "mappedInPhase3": true,
+      "threatsIdentified": 4,
+      "controlsEvaluated": 0,
+      "nistSubcat": "MS-2.6",
+      "openObservations": [
+        "User reports automated eligibility decisions may occur; decision criteria, human oversight, appeal, and impact are unresolved."
+      ]
+    },
+    "secureResilient": {
+      "suggestedStatus": "not-yet-covered",
+      "mappedInPhase3": true,
+      "threatsIdentified": 4,
+      "controlsEvaluated": 0,
+      "nistSubcat": "MS-2.7",
+      "openObservations": [
+        "Entra and SAP/API are proposals; authorization enforcement, action boundaries, prompt-injection handling, and outage controls are unverified."
+      ]
+    },
+    "accountableTransparent": {
+      "suggestedStatus": "not-yet-covered",
+      "mappedInPhase3": true,
+      "threatsIdentified": 3,
+      "controlsEvaluated": 0,
+      "nistSubcat": "MS-2.8",
+      "openObservations": [
+        "User-facing citations and audit logging are requested; decision rationale, accountable decision owner, feedback, and incident routes are unresolved."
+      ]
+    },
+    "explainableInterpretable": {
+      "suggestedStatus": "not-yet-covered",
+      "mappedInPhase3": true,
+      "threatsIdentified": 2,
+      "controlsEvaluated": 0,
+      "nistSubcat": "MS-2.9",
+      "openObservations": [
+        "Citations are proposed for knowledge answers; explainability of eligibility decisions and limits is not defined."
+      ]
+    },
+    "privacyEnhanced": {
+      "suggestedStatus": "not-yet-covered",
+      "mappedInPhase3": true,
+      "threatsIdentified": 3,
+      "controlsEvaluated": 0,
+      "nistSubcat": "MS-2.10",
+      "openObservations": [
+        "Member data is in scope, but categories, purpose, minimization, retention, and privacy evidence are unresolved."
+      ]
+    },
+    "fairBiasManaged": {
+      "suggestedStatus": "not-yet-covered",
+      "mappedInPhase3": true,
+      "threatsIdentified": 2,
+      "controlsEvaluated": 0,
+      "nistSubcat": "MS-2.11",
+      "openObservations": [
+        "English and Filipino are required, but language-specific results, representative evaluation data, and acceptance criteria are unavailable."
+      ]
+    }
+  },
+  "referencesProcessed": [],
+  "nextActions": [
+    {
+      "phase": 6,
+      "action": "Qualified human reviewers should reconcile the automated eligibility decision scope with the PRD, review privacy/legal obligations, and validate candidate controls before implementation or compliance claims."
+    },
+    {
+      "phase": 6,
+      "action": "Prepare platform-specific backlog handoffs only if a tracker destination and required project fields are later confirmed; obtain separate approval before external creation."
+    }
+  ],
+  "signingRequested": false,
+  "signingManifestPath": null,
+  "userPreferences": {
+    "autonomyTier": "partial",
+    "outputDetailLevel": "standard",
+    "targetSystem": "both",
+    "audienceProfile": "mixed",
+    "includeOptionalArtifacts": {
+      "transparencyNote": false,
+      "monitoringSummary": false,
+      "artifactSigning": false
+    }
+  }
+}

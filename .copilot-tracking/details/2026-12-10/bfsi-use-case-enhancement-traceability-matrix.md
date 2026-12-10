@@ -1,0 +1,102 @@
+<!-- markdownlint-disable-file -->
+---
+title: "Cross-Role Traceability Matrix: BFSI Use-Case Enhancement"
+description: "Workshop-only traceability from approved context to goals, requirements, experience, backlog, architecture, measurement, and gates"
+status: "Draft - human review required"
+---
+
+# Cross-Role Traceability Matrix: BFSI Use-Case Enhancement
+
+| Field | Value |
+|-------|-------|
+| Workshop task | P05-T01 |
+| Status | Draft - human review required |
+| Scope | Single-team workshop solution traceability; not a release approval or product validation. |
+| Evidence boundary | Use approved workshop inputs and synthetic or public material only. No sensitive, confidential, regulated, or production evidence is copied here. |
+| Source authority | The SME context and supplied scenario labels remain the domain source; U3 approves planning scope only. |
+
+## Evidence and Decision Boundary
+
+* **U1** describes a proposed existing-mobile-app assistant with English/Filipino interaction, public answers, authenticated member capabilities, approved knowledge with citations, Azure AI/RAG, SAP/API integration, and requested controls.
+* **U2** provides seven sample scenarios and ten proposed target thresholds. It names GSIS in two entries but does not confirm the partner, API, or API authority.
+* **U3 / plan D10-D14** authorizes sequential local workshop drafting and the approved scenario/goal scope. It does not validate customer pain, measured outcomes, API behavior, control effectiveness, legal compliance, release priority, or production readiness.
+* **D16** recommends UC01 as a reversible first backlog slice for Product Manager review. It does not set a release priority or change the seven-scenario workshop scope.
+
+The BRD, PRD, backlog outline, experience assets, architecture notes, and gates are draft workshop projections of this input. Their acceptance criteria are not implemented product acceptance evidence.
+
+## Scenario-to-Artifact Traceability
+
+| Scenario and workshop outcome | Source / goal | BRD / PRD requirements and acceptance | Experience state | Backlog mapping | Architecture mapping | Evaluation and release gate; owner for gap |
+|-------------------------------|---------------|--------------------------------------|-----------------|-----------------|----------------------|--------------------------------------------|
+| **UC01 General inquiries:** public or member asks general service questions in English or Filipino and receives a supported, cited answer or clear limitation. Target: at least 70% containment and at most 5 seconds. | U1, U2, U3; BG-001; GOAL-001 and GOAL-007 | FR-001, FR-003, FR-005; NFR-001 through NFR-004; AC-001, AC-008, AC-009, AC-010, AC-011, AC-012, AC-013 | Public inquiry; approved-source retrieval and citation; unsupported/stale answer; language-appropriate response; escalation route unresolved. | `BKL-STORY-001` through `BKL-STORY-003`; `BKL-TASK-001` through `BKL-TASK-010`. Candidate first slice only; no tracker item created. | Mobile/orchestration, approved corpus/retrieval, Azure AI, safe uncertainty, telemetry; service and Azure selections remain open. | Versioned approved content and bilingual SME evaluation; approved containment definition, latency boundary/percentile, profile, source, baseline and sample; Product Manager, content owner, SMEs, QA/Analytics, platform owner. |
+| **UC02 Loan balance:** authorized member retrieves only the requested balance from an approved integration. Targets: at least 90% valid API retrieval and at least 30% fewer navigation steps. | U1, U2, U3; BG-002; GOAL-002 | FR-002, FR-003, FR-004; NFR-001, NFR-004; AC-003, AC-004, AC-005, AC-011, AC-013 | Authentication and category authorization; requested-field-only result; unavailable/unauthorized state; privacy-minimizing display. | Later-scenario candidate only; no story or release priority assigned. | Identity/authorization boundary, SAP/API adapter, audit/metric instrumentation. API and identity are unverified. | System owner verifies API contract, availability, authority and permitted fields; Product/Analytics defines eligible requests and current-app navigation baseline; Security validates access tests. |
+| **UC03 Loan eligibility:** eligible member receives conditional, source-grounded guidance; no unverified comparator is presented as a final decision. Target: at least 95% agreement with the named candidate API. | U1, U2, U3; BG-003; GOAL-003; research F17 | FR-002, FR-003, FR-004; NFR-001, NFR-003, NFR-004; AC-003, AC-004, AC-005, AC-011, AC-012, AC-013 | Conditional guidance, explicit source/uncertainty, safe fallback and human decision route; separate RAI-assessment decision remains open. | Later-scenario candidate only; no story or release priority assigned. | Identity, verified SAP/API adapter, approved content/retrieval, evaluation, telemetry. Comparator authority is unverified. | System owner confirms API authority/contract; Product Owner decides whether separate RAI assessment is required with RAI and system-owner consultation; SMEs approve labeled evaluation and QA method. Agreement is not correctness. |
+| **UC04 Claims status:** authorized member retrieves a request-matched, verified claims status or a clear unavailable result. Target: at least 80% self-service resolution. | U1, U2, U3; BG-004; GOAL-004 | FR-002, FR-003, FR-004; NFR-001, NFR-004; AC-003, AC-004, AC-005, AC-011, AC-013 | Member authorization, scoped result, outage/uncertainty handling, escalation if unresolved. | Later-scenario candidate only; no story or release priority assigned. | Identity/authorization, SAP/API adapter, safe failure, operations and audit. Claims source authority is unknown. | Claims/system owner defines authoritative status, completion rule and failure state; Product/SME defines eligible sessions; Analytics/QA defines calculation and baseline. |
+| **UC05 Pension inquiries:** public or authorized member receives approved pension information; personal details remain behind authorization. Target: at least 85% successful inquiry completion. | U1, U2, U3; BG-005; GOAL-005 | FR-001, FR-002, FR-003, FR-004, FR-005; NFR-001, NFR-003, NFR-004; AC-001 through AC-005, AC-008, AC-009, AC-011, AC-012, AC-013 | Distinguish public information from personal pension details; approved source and citation; safe unsupported/outage and escalation states. | Later-scenario candidate only; no story or release priority assigned. | Approved corpus/retrieval, identity boundary where personal data is involved, API adapter if required, monitoring. | Pension SME/content owner defines eligible question and completion criteria; system owner confirms any API; Privacy/Security approves data purpose and access; Analytics/QA defines measurement. |
+| **UC06 Guided transactions:** authorized member reviews a supported action, explicitly confirms or cancels, and sees only backend-confirmed outcome. Target: at least 60% backend-confirmed completion. | U1, U2, U3; BG-006; GOAL-006 | FR-002, FR-003, FR-004; NFR-001, NFR-004; AC-003, AC-004, AC-006, AC-007, AC-011, AC-013 | Permission check; material preview; explicit confirmation; cancel without initiation; safe pending/failure state; human escalation. | Later-scenario candidate only; no story or release priority assigned. | Identity and server authorization, transaction/API adapter, preview-confirmation boundary, idempotency, backend status, audit. | Product/system owner defines supported actions and authoritative completion; System/Security tests reauthorization, duplicate prevention and failure behavior; Analytics/QA defines eligible attempts and baseline. |
+| **UC07 Knowledge management:** answers across policies, FAQs, circulars or other approved repositories remain traceable, current and evidence-grounded. Targets: at least 95% citation coverage and at least 90% grounded-answer accuracy. | U1, U2, U3; BG-007; GOAL-007 | FR-001, FR-003, FR-005; NFR-001, NFR-003, NFR-004; AC-001, AC-008, AC-009, AC-011, AC-012, AC-013 | Approved-source retrieval, citation inspection, stale/unavailable handling, uncertainty and escalation; source lifecycle is unresolved. | Later-scenario candidate only; no story or release priority assigned. | Content-owner approval/version/freshness workflow, retrieval/corpus, Azure AI, citations, evaluation and audit. | Content owner approves source, freshness, citation validity and revocation; SMEs adjudicate a versioned bilingual evaluation set; Product/Analytics/QA approve sample, denominator and reporting. |
+
+## Approved Goal-to-Measurement Traceability
+
+The target values are workshop goals, not achieved outcomes. The measure contracts below follow the PRD's proposed operationalizations; eligibility rules, source instrumentation, baselines, owners by name, windows, and sample sufficiency remain unapproved.
+
+| Goal and target | Proposed numerator / denominator | Proposed source and accountable roles | Evaluation gate and status |
+|-----------------|---------------------------------|---------------------------------------|----------------------------|
+| **GOAL-001 UC01 containment:** at least 70% | Eligible general-inquiry sessions resolved without human escalation / all eligible general-inquiry sessions under the approved rule. | Proposed assistant session and escalation events; Product Manager owns definition; Analytics/QA calculates. | Approve eligibility rule, escalation event, instrumentation, baseline, sample sufficiency, and evaluation window. **Open; no result.** |
+| **GOAL-001 UC01 response time:** at most 5 seconds | Derive candidate p95 from individual question-submission-to-complete-answer durations; denominator is eligible requests under the approved operating profile. | Proposed timestamps; Product Manager and SME approve boundary/percentile/profile; Analytics/QA calculates. | Confirm p95, load conditions, exclusions, source, baseline, and reproducible profile. **Open; p95 is not approved.** |
+| **GOAL-002 UC02 retrieval:** at least 90% | Eligible requests returning a valid, request-matched result from the owner-approved API / eligible loan-balance requests for which API retrieval is in scope. | Proposed integration response records; system owner verifies source; Analytics/QA calculates. | Verify API authority and instrumentation; approve denominator and baseline. **Open; no API evidence.** |
+| **GOAL-002 UC02 navigation:** at least 30% fewer steps | Baseline mean navigation steps minus pilot mean steps for the same approved task; divide by baseline mean. | Approved task observation or application analytics; Product Manager defines; Analytics/QA measures. | Observe comparable current-app baseline and approve task/population. **Open; no baseline.** |
+| **GOAL-003 UC03 agreement:** at least 95% | Labeled cases where guidance agrees with the candidate API / cases with owner-approved labels and a valid comparator response. | Versioned set and API records; system owner verifies authority; SME adjudicates; QA calculates. | Verify comparator authority and assessment decision; approve labeled set and interpretation. Agreement alone is not correctness. **Open; no evaluation.** |
+| **GOAL-004 UC04 resolution:** at least 80% | Eligible claims-status sessions resolved without human escalation / all eligible claims-status sessions. | Proposed session, status-result and escalation events; Claims SME defines resolution; Analytics/QA calculates. | Approve completion/eligibility rule, source, baseline, and sample. **Open; no result.** |
+| **GOAL-005 UC05 completion:** at least 85% | Eligible pension inquiries meeting SME-approved completion criteria / eligible inquiries started during the period. | Proposed session outcomes and SME-adjudicated completion; Pension SME defines; Analytics/QA calculates. | Confirm public/member scope, completion rule, source, baseline, and sample. **Open; no result.** |
+| **GOAL-006 UC06 transaction completion:** at least 60% | Eligible, explicitly user-confirmed attempts with backend-confirmed success / eligible, explicitly confirmed attempts accepted by the approved flow. | Proposed transaction-attempt and backend status records; system owner verifies result source; Analytics/QA calculates. | Confirm supported action, safe measurement boundary, authoritative result, denominator and baseline. **Open; no transaction evidence.** |
+| **GOAL-007 UC07 citation coverage:** at least 95% | Answerable factual responses with at least one valid citation / all answerable factual responses in the approved evaluation sample. | Versioned approved corpus and proposed response/citation records; content owner defines validity; SMEs/QA review. | Approve answerability and citation rules, evaluation sample and baseline. **Open; no sample.** |
+| **GOAL-007 UC07 grounded accuracy:** at least 90% | Factual claims adjudicated as supported by approved sources / factual claims evaluated by SMEs in the approved sample. | Versioned approved corpus and SME-adjudicated claims; content SME owns labels; QA calculates. | Approve claim sampling, adjudication, language coverage and baseline. **Open; no sample.** |
+
+The proposed four-consecutive-week pilot window is not approved. No baseline, sample, measured result, or target attainment is represented in this matrix.
+
+## Requirement-to-Deliverable Coverage
+
+| PRD requirement | Drafted workshop evidence | Open acceptance or release evidence |
+|-----------------|---------------------------|------------------------------------|
+| FR-001: bilingual, grounded response or explicit uncertainty | PRD AC-001/AC-009; experience handoff; synthetic prototype; UC01/UC05/UC07 rows above. | Approved knowledge and versioned SME evaluation; no production-quality answer or citation validation. |
+| FR-002: authenticated member information through an approved integration | PRD AC-003/AC-004/AC-005; handoff; architecture identity/API boundaries; UC02-UC06 rows. | Named identity and system owners, authorized data/action matrix, verified API contracts and negative tests. |
+| FR-003: seven scenario flows | PRD scenario list; experience flow and scenario matrix. | All seven remain planning scope; no release order beyond reversible D16 recommendation. |
+| FR-004: authorization, preview, confirmation, backend result or safe failure | Handoff and synthetic prototype; architecture transaction path; controls gate. | Production permission rules, supported transactions, duplicate prevention, authoritative result and qualified review. |
+| FR-005: approved content, owner, freshness and citations | Content/retrieval architecture; knowledge-governance gate; backlog tasks 001-003. | Approved-source inventory, approval/freshness/revocation rules, and citation tests. |
+| NFR-001: retained control acceptance evidence | Control/publication gates document assigns roles, evidence, and open status by control. | Qualified security/privacy/legal review and evidence for each applicable control before product approval/release. |
+| NFR-002: measurable UC01 response time | PRD measurement contract and GOAL-001 row. | Approved start/end, percentile, load profile, source, baseline, and test evidence. |
+| NFR-003: bilingual answer/citation/grounding evaluation | PRD AC-012, handoff, prototype language metadata, and UC01/UC03/UC05/UC07 rows. | Approved, versioned SME-adjudicated evaluation set; language and accessibility evidence; no quality result yet. |
+| NFR-004: reproducible metrics | Ten GOAL-to-measurement rows above. | Approved owner, population, numerator, denominator, source, baseline/unavailable state, window, and sample for each measure. |
+
+## Cross-Cutting Decisions, Gaps, and Owners
+
+| Gap or decision | Affected artifacts/requirements | Accountable owner role | Evidence or decision needed |
+|-----------------|--------------------------------|------------------------|----------------------------|
+| Confirmed customer/partner identity; whether GSIS is the partner. | U2, BG/GOAL-003, UC03, all system contracts. | Business owner / partner SME | Direct partner confirmation; GSIS remains a source-named candidate only. |
+| UC01 as a release slice versus workshop sequence. | Backlog D16, all seven scenarios, FR-003. | Product Manager / Product Owner | Confirm, amend, or reject reversible D16; workshop inclusion is not release priority. |
+| Identity provider, member roles, personal data categories, and allowed actions. | FR-002, FR-004, NFR-001, AC-002 through AC-007. | Product Owner, identity/security and system owners | Approved role/data/action matrix, server-side enforcement design, and security test evidence. |
+| SAP/API availability, authority, contracts, permitted data/actions, and environment. | FR-002, GOAL-002/003/004/005/006, AC-003/005/007. | SAP/system owner | Verified API documentation, authority decision, permissions, success/failure contract, and test evidence. |
+| Approved knowledge corpus and lifecycle. | FR-001, FR-005, NFR-003, AC-001/008/009/012. | Content owner and service SMEs | Source list, approval, audience labels, freshness/revocation, citations, and adjudication rules. |
+| Privacy, security, AI-safety, audit and data-retention controls. | NFR-001, AC-013, control-gates artifact. | Qualified privacy, legal, security, AI-safety, and operations reviewers | Named review authority, required evidence and tests; no compliance/effectiveness claim until verified. |
+| UC03 separate Responsible AI assessment decision. | GOAL-003, UC03, handoff, architecture, control gates. | Product Owner, consulting RAI lead and system owner | Named decision and rationale; if required, completed assessment evidence before product approval. |
+| Accessibility applicability, conformance target and supported platforms. | NFR-003; handoff; control gates. | Accessibility lead and Product Owner | Approved standard/level, mobile/platform test plan, language/assistive-technology evidence and qualified review. |
+| Metric and evaluation contracts, baseline and sample sufficiency. | GOAL-001 through GOAL-007, NFR-002 through NFR-004. | Product Manager; Analytics/QA; scenario SMEs/system owners | Approve each measurement row and record baseline or explicit unavailability before target claims. |
+| Marketplace and Agent Store route, publisher/tenant status, and commercial model. | FR-007, architecture and control-gates notes; P06-T01. | Product Owner, publisher, tenant administrator, business/finance | Route decision, current policy evidence, publisher/account verification, costs/pricing/support approvals. |
+| Named decision-makers and implementation repository. | BRD OQ-008/OQ-010; PRD open questions; implementation handoff. | Business sponsor / facilitator | Name accountable individuals and the authorized target repository before production implementation or tracker work. |
+
+## Reconciliation Notes
+
+* **Terminology:** Use the seven scenario labels from U2 and the PRD; treat the attachment's sample/expected/proposed labels as source attribution, not proof.
+* **Observable criteria:** The PRD acceptance criteria define observable outcomes, but all remain `Not Started`. The prototype verifies only its own synthetic interaction behavior.
+* **Access, errors, escalation:** Public/member denial, authorization failure, unavailable or non-authoritative APIs, unsupported content, transaction confirmation/cancellation, unknown outcomes, and escalation are represented in the handoff, prototype, architecture, or gate records; operating owners and production evidence remain open.
+* **Architecture:** Each PRD functional requirement and non-functional requirement maps to a conceptual component or gate. Component and deployment choices are not selected.
+* **Backlog:** The only proposed stories/tasks are UC01 candidates. UC02-UC07 are retained as later-scenario candidates, not created work items or release commitments.
+* **Publication:** P04 records only provisional inputs; detailed current-route checks are deferred to P06-T01. Nothing has been configured, submitted, or published.
+* **No unresolved artifact contradiction is resolved by inference.** Open owner decisions above remain open; the matrix does not assert new approval.
+
+## Human Review
+
+- [ ] Reviewed by the accountable product, technical, security, privacy, accessibility, and service owners.
+
+This matrix is a workshop draft. No customer validation, requirement sign-off, API verification, target attainment, control effectiveness, legal compliance, production readiness, or publication readiness is claimed.

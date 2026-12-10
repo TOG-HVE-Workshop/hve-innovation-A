@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectSlug": "bfsi-use-case-enhancement",
+  "entryMode": "capture",
+  "outputTemplate": "madr-v4",
+  "phase": "complete",
+  "userPreferences": {
+    "autonomyTier": "partial",
+    "diagramFormat": "ascii",
+    "diagramFormatStatus": "ASCII selected as a pragmatic assumption under the user's instruction to proceed; not a user-stated preference.",
+    "targetSystem": null,
+    "outputDetailLevel": "standard",
+    "includeOptionalArtifacts": {
+      "consequencesTable": true,
+      "decisionDrivers": true
+    }
+  },
+  "disclaimerShownAt": "2026-12-10T14:46:29.004+08:00",
+  "phaseSkillsLoaded": [
+    "adr-author/SKILL.md#frame",
+    "adr-author/SKILL.md#decide",
+    "adr-author/SKILL.md#govern"
+  ],
+  "inputs": [
+    {
+      "kind": "business-requirements",
+      "ref": ".copilot-tracking/brd-sessions/2026-12-10/bfsi-use-case-enhancement-brd.md",
+      "capturedAt": "2026-12-10T14:28:30.658+08:00"
+    },
+    {
+      "kind": "product-requirements",
+      "ref": ".copilot-tracking/prd-sessions/2026-12-10/bfsi-use-case-enhancement-prd.md",
+      "capturedAt": "2026-12-10T14:28:30.658+08:00"
+    },
+    {
+      "kind": "ux-experience",
+      "ref": ".copilot-tracking/ux-artifacts/bfsi-use-case-enhancement/insurance-services-assistant/map-journey.md",
+      "capturedAt": "2026-12-10T14:28:30.658+08:00"
+    },
+    {
+      "kind": "session-context",
+      "ref": ".copilot-tracking/research/2026-12-10/hve-innovation-a-session-context.md",
+      "capturedAt": "2026-12-10T14:28:30.658+08:00"
+    },
+    {
+      "kind": "research",
+      "ref": ".copilot-tracking/research/2026-12-10/bfsi-use-case-enhancement-research.md",
+      "capturedAt": "2026-12-10T14:28:30.658+08:00"
+    },
+    {
+      "kind": "user-direction",
+      "ref": "Complete ADR process and artifacts/documents.",
+      "capturedAt": "2026-12-10T14:37:47.262+08:00"
+    },
+    {
+      "kind": "user-direction",
+      "ref": "Use fictional names and treat confirmations as assumed in the best interest of the use case.",
+      "capturedAt": "2026-12-10T14:41:59.885+08:00"
+    }
+  ],
+  "decisionMetadata": {
+    "title": "Use Microsoft Entra ID for Authenticated Member Access",
+    "suggestedDecision": "Use Microsoft Entra ID for authenticated member access, with a chat-based UI/UX as a user-specified product constraint. The ADR will remain proposed pending review by actual decision-makers.",
+    "deciders": [
+      "Fictional placeholder only: Alex Example (Product Owner role; not an actual decider or approval).",
+      "Fictional placeholder only: Jordan Example (Solution Architect role; not an actual decider or approval)."
+    ],
+    "consulted": [
+      "Fictional placeholder only: Morgan Example (Identity/Security Reviewer; no actual consultation occurred).",
+      "Fictional placeholder only: Taylor Example (Mobile/System Owner; no actual consultation occurred)."
+    ],
+    "informed": [
+      "Fictional placeholder only: Riley Example (Member Services Operations; not actually notified)."
+    ],
+    "tags": [
+      "authentication",
+      "member-access",
+      "chat-interface"
+    ]
+  },
+  "scope": "Focus this ADR on identity for the insurance-services conversational assistant: use Microsoft Entra ID for authenticated member access. Record chat-based UI/UX as a user-specified product constraint, not as a second architectural decision. Do not infer the Entra tenant or product variant, protocol, role mapping, app integration, or deployment design.",
+  "scopeStatus": "The user authorized proceeding with assumed confirmations and fictional names. Frame is treated as confirmed for drafting only; no actual stakeholder approval is implied.",
+  "stakeholderNotice": "All Example entries are fictional simulation placeholders. No actual person was consulted, notified, or recorded as approving this ADR.",
+  "drivers": [
+    {
+      "id": "DR-001",
+      "statement": "Protect member-specific information and actions through authentication and role-based authorization.",
+      "evidence": "BRD BR-002, BRD FR-002/FR-004, PRD FR-002/FR-004, PRD NFR-001."
+    },
+    {
+      "id": "DR-002",
+      "statement": "Support the proposed public/member service experience in the existing mobile application.",
+      "evidence": "BRD CON-001 and user direction for a chat-based UI/UX."
+    },
+    {
+      "id": "DR-003",
+      "statement": "Preserve the distinction between public information and authenticated member information.",
+      "evidence": "BRD BR-001/BR-002 and PRD AC-002/AC-004."
+    },
+    {
+      "id": "DR-004",
+      "statement": "Address the stated security and privacy constraints without claiming control effectiveness or legal compliance before qualified review.",
+      "evidence": "BRD CON-003 and PRD NFR-001/AC-013."
+    }
+  ],
+  "constraints": [
+    "The proposed channel is the existing mobile application; its identity and technical integration are unverified.",
+    "The user specifies Microsoft Entra for authenticated users and a chat-based UI/UX.",
+    "Member-specific information and actions require authentication and role-based authorization for the requested scope.",
+    "Exact member roles, identity tenant/product variant, protocols, token/claims contract, app integration, and supported transaction scope are unresolved.",
+    "The BRD and PRD are drafts; no security/privacy assessment, feasibility result, or compliance approval is supplied."
+  ],
+  "lineage": {
+    "supersedes": [],
+    "supersededBy": null,
+    "relatedTo": []
+  },
+  "asrTriggers": [
+    {
+      "kind": "security",
+      "evidence": "BRD BR-002, BRD FR-002/FR-004, PRD NFR-001.",
+      "note": "The proposed identity direction affects authentication, authorization, and the member-data trust boundary."
+    },
+    {
+      "kind": "compliance",
+      "evidence": "BRD CON-003 and the user-stated Philippine Data Privacy Act obligation.",
+      "note": "A named privacy-law obligation is in scope; applicability and compliance remain unassessed."
+    },
+    {
+      "kind": "availability",
+      "evidence": "BRD BR-002 and PRD FR-002/FR-004 require authenticated access to member information and actions.",
+      "note": "Member access depends on an identity service; outage and recovery behavior may affect availability and remain to be designed."
+    }
+  ],
+  "frameConfirmation": {
+    "status": "assumed-confirmed-for-drafting",
+    "at": "2026-12-10T14:41:59.885+08:00",
+    "basis": "The user instructed that confirmations may be deemed confirmed using assumptions and the use case's best interest.",
+    "limitation": "This is not actual decider approval, security review, privacy review, or product sign-off."
+  },
+  "decideDraft": {
+    "options": [
+      {
+        "id": "OPT-1",
+        "title": "Use Microsoft Entra ID for authenticated member access",
+        "status": "User-directed proposed choice",
+        "pros": [
+          "Matches the user's explicit direction.",
+          "Provides a named identity boundary for member-only requests."
+        ],
+        "cons": [
+          "Entra product variant, tenant, protocol, app integration, claims, and role mapping are not established.",
+          "Availability and recovery behavior depend on an identity service and require design."
+        ]
+      },
+      {
+        "id": "OPT-2",
+        "title": "Reuse an existing mobile-app identity provider if one is confirmed",
+        "pros": [
+          "Could align with an existing user sign-in experience if an approved provider and contract already exist."
+        ],
+        "cons": [
+          "No existing provider, integration contract, or authorization mapping is identified.",
+          "Does not follow the user's stated Entra direction unless an approved relationship is established."
+        ]
+      },
+      {
+        "id": "OPT-3",
+        "title": "Defer member authentication and limit the assistant to public information",
+        "pros": [
+          "Avoids member-data access until an identity and authorization design is verified."
+        ],
+        "cons": [
+          "Excludes member self-service capabilities stated in the BRD and PRD.",
+          "Does not meet the user's requested direction for authenticated users."
+        ]
+      }
+    ],
+    "chosenOption": "OPT-1",
+    "rationale": "The user explicitly directed use of Entra for authenticated users, and the BRD/PRD require an authenticated, role-authorized path for member-specific information and actions. This selects only the identity direction; it does not assert that an Entra tenant or integration is available or approved.",
+    "confirmationStatus": "Assumed under the user's instruction for drafting; not actual stakeholder decision approval."
+  },
+  "decideConfirmation": {
+    "status": "assumed-confirmed-for-proposed-draft",
+    "at": "2026-12-10T14:41:59.885+08:00",
+    "basis": "The user directed that confirmations may be deemed confirmed using assumptions and the use case's best interest.",
+    "limitation": "No actual Product Owner, Solution Architect, or qualified reviewer approved the decision."
+  },
+  "decisionStatus": "proposed",
+  "openQuestions": [
+    "Confirm Entra product variant, tenant, app registration, authentication protocol, and identity lifecycle.",
+    "Define member roles, claims, authorization enforcement, and public/member session boundaries.",
+    "Confirm mobile-app integration and source-system contracts with actual owners.",
+    "Define identity outage, recovery, monitoring, and audit behavior.",
+    "Replace fictional stakeholder placeholders and obtain actual product, architecture, security, and privacy review before acceptance."
+  ],
+  "untrustedSources": [],
+  "handoffs": [],
+  "governOutputs": {
+    "adrId": "0001",
+    "adrStatus": "proposed",
+    "adrPath": "docs/planning/adrs/0001-use-microsoft-entra-id-for-authenticated-member-access.md",
+    "configPath": "docs/planning/adrs/.adr-config.yml",
+    "compactSummaryPath": ".copilot-tracking/adr-plans/bfsi-use-case-enhancement/handoffs/adr-0001-compact-summary.md",
+    "peerHandoffPaths": [
+      ".copilot-tracking/adr-plans/bfsi-use-case-enhancement/handoffs/adr-0001-rpi-planning.md",
+      ".copilot-tracking/adr-plans/bfsi-use-case-enhancement/handoffs/adr-0001-security-planner.md",
+      ".copilot-tracking/adr-plans/bfsi-use-case-enhancement/handoffs/adr-0001-rai-planner.md"
+    ],
+    "handoffSummaryPath": ".copilot-tracking/adr-plans/bfsi-use-case-enhancement/handoffs/adr-0001-handoff-summary.md",
+    "peerAgentsInvoked": [],
+    "backlogRouting": "No target system selected; no work items or issues generated."
+  },
+  "revision": {
+    "at": "2026-12-10T14:57:16.260+08:00",
+    "reason": "Expanded ADR-0001 with traceable BRD, PRD, UX journey, and non-production prototype context while keeping the decision limited to member identity.",
+    "status": "proposed"
+  },
+  "repoVisibility": "unknown",
+  "repoVisibilityStatus": "Unknown selected as the conservative classification because no visibility evidence or answer was provided.",
+  "lastUpdatedAt": "2026-12-10T14:57:16.260+08:00"
+}

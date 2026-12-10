@@ -1,0 +1,86 @@
+{
+  "brdFile": ".copilot-tracking/brd-sessions/2026-12-10/bfsi-use-case-enhancement-brd.md",
+  "brdId": "BRD-2026-12-10-001",
+  "documentVersion": "0.2.0",
+  "status": "draft",
+  "humanReviewRequired": true,
+  "lastAccessed": "2026-12-10T13:59:32+08:00",
+  "currentPhase": "Discover",
+  "disclaimerShownAt": "2026-12-10T13:59:32+08:00",
+  "phaseSkillsLoaded": [
+    "brd-author#discover",
+    "brd-author#define"
+  ],
+  "sessionContext": {
+    "sessionName": "hve-innovation-a",
+    "topic": "BFSI Use-Case Enhcnacement",
+    "date": "2026-12-10",
+    "evidenceLocation": ".copilot-tracking/research/workshop-input/",
+    "evidenceBoundary": "Use only approved evidence available at the evidence location; use synthetic or public material for workshop exercises; do not copy sensitive, confidential, regulated, or production evidence into the repository.",
+    "productionOutputRoots": {
+      "researchAndSessionContext": ".copilot-tracking/research/",
+      "businessRequirements": ".copilot-tracking/brd-sessions/",
+      "productRequirements": ".copilot-tracking/prd-sessions/",
+      "designEvidence": ".copilot-tracking/dt/",
+      "uxExperience": ".copilot-tracking/ux-artifacts/",
+      "implementationPlan": ".copilot-tracking/plans/",
+      "architectureAndPublicationNotes": ".copilot-tracking/details/",
+      "programArchitecture": ".copilot-tracking/architecture/",
+      "githubBacklog": ".copilot-tracking/github-issues/",
+      "multiTeamWork": [
+        ".copilot-tracking/teams/",
+        ".copilot-tracking/contracts/",
+        ".copilot-tracking/outcomes/",
+        ".copilot-tracking/security/"
+      ]
+    }
+  },
+  "questionsAsked": [],
+  "answeredQuestions": {},
+  "referencesProcessed": [
+    {
+      "file": ".copilot-tracking/research/2026-12-10/hve-innovation-a-session-context.md",
+      "status": "analyzed",
+      "keyFindings": "Unique session context; approved evidence boundary and applicable BRD output root confirmed."
+    },
+    {
+      "file": ".copilot-tracking/research/2026-12-10/bfsi-use-case-enhancement-research.md",
+      "status": "analyzed",
+      "keyFindings": "U1-U3 and F13-F17 support a workshop-only draft; customer pain, targets, API authority, and control effectiveness remain unverified."
+    },
+    {
+      "file": ".copilot-tracking/research/workshop-input/leancanvas.md",
+      "status": "analyzed",
+      "keyFindings": "Latest canvas preserves sample scenarios, proposed metrics, assumptions, and open questions."
+    },
+    {
+      "file": "Use Case.docx",
+      "status": "not-present-in-approved-evidence-location",
+      "keyFindings": "Used only through the U2 extraction in the latest research; verify the original attachment before external sign-off."
+    },
+    {
+      "file": ".copilot-tracking/brd-sessions/2026-12-10/bfsi-use-case-enhancement-brd.md",
+      "status": "revised-in-place",
+      "keyFindings": "Existing draft updated to a concise outline; BRD ID and existing requirement/goal IDs retained where applicable."
+    }
+  ],
+  "nextActions": [
+    "Identify the business sponsor, partner SME, and product decision owner.",
+    "Validate the sample customer problems and confirm partner identity.",
+    "Define the metric contracts, baselines, owners, sources, and timeframes.",
+    "Confirm API authority, member-data boundaries, and supported transactions with system owners.",
+    "Obtain qualified review of privacy, security, AI-safety, monitoring, and audit requirements."
+  ],
+  "qualityChecks": [
+    "Draft remains marked for human review; no approval or quality-gate decision is claimed.",
+    "Draft FR-to-AC and FR-to-BG coverage is 100.0%; formal quality review remains pending.",
+    "All ten U2 thresholds are labeled workshop goals, not measured outcomes.",
+    "No compliance, API-authority, or production-readiness claim is made.",
+    "Discover hard gate remains open because named ownership and validated customer evidence are missing."
+  ],
+  "userPreferences": {
+    "detail-level": "concise",
+    "evidence-handling": "separate facts, assumptions, proposed decisions, and unknowns"
+  },
+  "recoveryNote": "No prior BRD state file existed. State was reconstructed from the existing draft and current session evidence; prior questions or user dispositions were not inferred."
+}

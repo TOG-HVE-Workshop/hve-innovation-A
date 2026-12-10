@@ -9,27 +9,27 @@
 
 ## Executive Summary
 
-* Bottom line: The user-provided brief now describes an insurance-services mobile assistant. The existing canvas can be updated with that proposed concept, while business outcomes, assumptions, and controls remain clearly qualified.
-* Why this matters: The brief supports a more useful workshop starting point, but it does not establish a validated customer problem, business value, commercial model, or compliance.
-* Research status: Cycle 2 completed; the existing canvas is updated and remains a draft for human review.
-* Confidence and uncertainty: High confidence about what the user brief states; the scenario, feasibility, outcomes, economics, and compliance have not been independently verified.
+* Bottom line: The user has approved the currently documented scenarios, target thresholds, and assumptions as in-scope goals for workshop planning. The user-provided attachment still labels its scenarios as samples and thresholds as proposed; neither the approval nor those labels validate customer problems, realized outcomes, measurements, API behavior, or compliance.
+* Why this matters: The team can proceed with the sequential local workshop using one agreed scope while keeping customer evidence, baselines, technical verification, and qualified control review explicit.
+* Research status: Cycle 3 completed; the canvas now records the user's workshop approval and remains a draft for human review.
+* Confidence and uncertainty: High confidence about what U1, U2, and the user's later workshop direction state; no independent evidence validates customer pain, realized value, measured performance, GSIS identity or API authority, feasibility, or compliance.
 
 ## What You May Not Know
 
-* The brief describes the proposed assistant and some intended audiences, but not the current workflow's specific pain, impact, payer, or decision-maker.
-* The proposed English/Filipino answer quality and member self-service are desired capabilities, not measured outcomes. No baseline, target, timeframe, owner, or measurement source is supplied.
-* The Philippine Data Privacy Act and enhanced security controls are stated requirements. No legal, privacy, security, or technical validation was performed.
+* Use Case.docx labels its problem statements as samples and its targets as proposed. The user's later approval makes them workshop-planning inputs and goals, not observed customer experience or measured success.
+* The ten numeric thresholds have no baselines, measurement windows, population/denominator definitions, owners, or general evaluation methods. GSIS is named in two entries, but the partner identity and API authority are not confirmed.
+* The Philippine Data Privacy Act and enhanced security controls remain requirements, not assessed compliance. The attachment does not provide control or feasibility evidence.
 
 ## Findings
 
-### F9: The user brief is the only session-specific scenario source
+### F9: The supplied scenario materials are not independently validated
 
-The current request supplies an insurance-services assistant concept. The designated evidence folder remains absent, and no independent session-specific source corroborates the brief. Record the concept as user-provided rather than as an independently verified customer or market fact.
+The user-provided brief and attached Use Case.docx are the available session-specific sources. The attachment labels the use cases as samples and the metrics as proposed; neither source independently establishes customer pain, realized business value, or measured performance. The user's later confirmation approves the currently documented scenarios and targets for workshop planning only, not as verified customer or market facts.
 
 * Questions: Q4, Q7
 * Evidence state: Partially supported claim
-* Evidence: U1, C13, C17
-* Confidence and limits: High confidence that the user supplied this description; no external or customer source has independently validated it.
+* Evidence: U1, U2, C13, C17
+* Confidence and limits: High confidence about the supplied materials; no independent customer or external source corroborates them.
 
 ### F10: The Cycle 1 canvas is the existing update target
 
@@ -58,14 +58,14 @@ The user describes public users asking general questions and authenticated membe
 * Evidence: U1
 * Confidence and limits: High confidence about the stated proposal; member subsegments, data boundaries, named source systems, and transaction scope remain unspecified.
 
-### F13: The brief does not establish business value or commercial viability
+### F13: The new targets do not establish measured business value or commercial viability
 
-The request asks for an enhancement and describes desired capabilities, but does not identify a measured current pain, cost of inaction, payer, revenue model, cost estimate, baseline, quantified target, timeframe, measurement owner, or evidence-backed competitive advantage. Candidate measures and cost drivers can be listed for discussion, but must remain hypotheses.
+Use Case.docx adds ten numerical thresholds, but labels them proposed and supplies no baselines, measurement windows, population/denominator definitions, owners, or general methods. The sample problems and expected values do not quantify current pain, cost of inaction, or realized benefit. Payer, revenue model, cost estimates, and evidence-backed competitive advantage also remain absent.
 
 * Questions: Q6, Q8
 * Evidence state: Evidence-backed finding
-* Evidence: U1, C14, C15
-* Confidence and limits: High that the supplied brief does not state these details; additional approved business evidence may resolve them.
+* Evidence: U1, U2, U3, C14, C15, C21
+* Confidence and limits: High that the supplied materials do not state these details; SME/PM-approved evidence may resolve them.
 
 ### F14: Requested controls are not evidence of compliance
 
@@ -76,36 +76,67 @@ The brief requests authentication, role-based access, privacy, content governanc
 * Evidence: U1
 * Confidence and limits: High about the requirements stated in the brief; compliance and control effectiveness are unassessed.
 
+### F15: The attachment gives seven sample scenarios and expected benefits
+
+The document lists general inquiries, loan balance, loan eligibility, claims status, pension inquiries, guided transactions, and knowledge management. It pairs them with possible benefits such as more self-service, easier access, improved visibility, reduced friction, and more consistent information. The user approved these for workshop planning, but the document's own `Sample` and `Expected` labels do not establish that the problems or benefits have been confirmed with the partner.
+
+* Questions: Q10, Q12
+* Evidence state: Evidence-backed finding
+* Evidence: U2, U3
+* Confidence and limits: High confidence about the seven entries and their wording; actual customer scope and observed pain remain unverified.
+
+### F16: Ten proposed thresholds need definitions and measurement evidence
+
+The values are UC01 at least 70% inquiry containment and at most 5-second response time; UC02 at least 90% successful API retrieval and at least 30% fewer navigation steps; UC03 at least 95% agreement with GSIS eligibility API results; UC04 at least 80% self-service resolution; UC05 at least 85% successful inquiry completion; UC06 at least 60% guided transaction completion; and UC07 at least 95% citation coverage and at least 90% grounded-answer accuracy. The user approved these thresholds as workshop goals, but they are not measured results or complete operational definitions. For most, the document does not define the denominator, time window, baseline, source, owner, or test method; the response-time percentile and timing boundary are also unspecified. API agreement alone would show consistency with that API, not necessarily correctness.
+
+* Questions: Q11, Q12
+* Evidence state: Evidence-backed finding
+* Evidence: U2, U3
+* Confidence and limits: High confidence about the listed thresholds and missing definitions in the document; their suitability and attainability have not been tested.
+
+### F17: GSIS is named, but its relationship to the partner is unresolved
+
+UC01 and UC03 refer to GSIS, including a proposed comparison with a GSIS eligibility API. The supplied materials do not say whether GSIS is the confirmed partner/customer, whether the API exists or is authoritative. The user's later approval applies to the documented scenarios and targets as workshop-planning inputs only; it does not confirm customer identity or a working integration.
+
+* Questions: Q13
+* Evidence state: Evidence-backed finding
+* Evidence: U2
+* Confidence and limits: High confidence that the document names GSIS; identity, API authority, availability, and approval remain unconfirmed.
+
 ## Recommendation and Alternatives
 
-* Recommendation or decision state: Update the existing canvas with the user-provided concept, attribute it to the brief, and keep assumptions and unknowns separate. No business or product direction is independently validated.
-* Rationale: The brief now supplies an intended audience, capabilities, channel, and proposed technology, while the workshop guidance requires unknowns and evidence-based claims (U1, C14, C15).
-* What could change this result: Approved customer evidence, SME/PM decisions, and qualified privacy/security review could validate or revise the proposed concept and its readiness.
+* Recommendation or decision state: Keep the existing canvas and record the user's approval of U2's seven scenarios, expected benefits, and ten thresholds for workshop planning. Preserve their original sample/proposed source labels and do not present them as validated facts, measured outcomes, or proof of customer identity.
+* Rationale: U2 provides concrete workshop material, and the user's later direction confirms planning scope. Its source labels and the workshop guidance still require evidence-based entries and prohibit inventing or overstating metrics (U2, C14, C15, C21, U3).
+* What could change this result: SME/PM confirmation of the partner, actual customer evidence, metric definitions and baselines, and qualified privacy/security review could change scope and readiness.
 
 | Option | Benefits | Costs and risks | Evidence | Disposition |
 |--------|----------|-----------------|----------|-------------|
-| Treat the user-provided concept as independently validated | Produces a decisive-looking canvas | Overstates customer evidence, feasibility, value, and compliance | U1 | Rejected |
-| Update the canvas with attributed proposal, assumptions, and unknowns | Preserves the supplied concept while showing what needs validation | Requires SME/PM and qualified control reviews | U1, C14, C15 | Selected for the requested artifact |
-| Claim the solution already complies with the Philippine Data Privacy Act | Appears to satisfy a stated requirement | No supporting assessment or evidence exists | U1 | Rejected |
+| Treat U1/U2 as independently validated customer evidence | Makes the canvas appear decisive | Overstates customer pain, benefit, metric approval, feasibility, and compliance | U1, U2 | Rejected |
+| Record the scenarios and targets as user-approved workshop inputs with their source labels | Gives the team concrete material while preserving evidence limits | Requires customer evidence and measurement design before product claims | U2, C14, C15, C21, U3 | Accepted for workshop planning only |
+| Claim the solution or targets are proven and compliant | Appears to satisfy business and control goals | No customer validation, performance evidence, or compliance assessment exists | U1, U2 | Rejected |
 
 ## Scope and Questions
 
-* Goal: Incorporate the user-provided insurance-assistant scenario into the existing hve-innovation-a lean canvas, distinguishing supplied requirements from validated business evidence.
+* Goal: Incorporate the newly attached Use Case.docx into the existing hve-innovation-a lean canvas, distinguishing its sample problems and proposed values/metrics from validated business evidence.
 * Audience and use: Workshop team, SME, and Product Manager; prepare a draft for human review before role exercises.
-* In scope: The supplied scenario brief, session context, existing canvas, related research, and the repository's workshop-canvas guidance.
+* In scope: The attached Use Case.docx, earlier user-provided scenario brief, session context, existing canvas, prior research, and the repository's workshop-canvas guidance.
 * Out of scope: External research, regulatory or security compliance assessment, requirements drafting, backlog creation, implementation, publication, and copying sensitive evidence.
-* Decision and evidence criteria: Attribute scenario details to the user-provided brief; distinguish them from independently verified facts, assumptions, and unknowns; do not invent customer outcomes or commercial details.
+* Decision and evidence criteria: Attribute each sample problem, expected value, and proposed metric to its supplied document; distinguish proposed targets from validated customer outcomes; do not invent baselines, owners, measurement windows, or commercial details.
 * Requested output: Updated research record and existing canvas at `.copilot-tracking/research/workshop-input/leancanvas.md`, still marked for human review.
 * Output mode: `research-only`; no planning handoff or implementation recommendation is requested.
 
 | ID | Question | Source | Status |
 |----|----------|--------|--------|
-| Q4 | What approved evidence and prior research support this session's BFSI use case? | User request and session context | Answered: U1 supplies the concept; no independent corroboration was found |
+| Q4 | What approved evidence and prior research support this session's BFSI use case? | User request, attachment, and session context | Answered: U1 and U2 supply the concept and examples; no independent corroboration was found |
 | Q5 | Is there one unambiguous latest lean canvas to update, or should a new one be drafted? | User request and workspace evidence | Answered: the Cycle 1 canvas is the current update target |
 | Q6 | Which lean canvas dimensions can be stated as facts, assumptions, or unknowns? | User request and approved evidence | Answered: audience, proposed experience, channel, and requested controls are brief-stated; pain, outcomes, economics, and uniqueness remain unknown or hypotheses |
 | Q7 | Which business and offering details are stated in the new brief, and which claims remain unverified? | User-provided scenario brief | Answered: the proposal is described; feasibility and customer validation remain unverified |
-| Q8 | What value, commercial, and success-measure details are supported versus still unknown? | User-provided scenario brief and workshop guidance | Answered: desired qualities are stated; no validated metrics, revenue, cost, or quantified value is supplied |
+| Q8 | What value, commercial, and success-measure details are supported versus still unknown? | Supplied briefs and workshop guidance | Answered: U2 adds proposed numerical targets, but no validated measures, baselines, costs, revenue, or quantified realized value |
 | Q9 | Which security, privacy, and governance items can be captured as requested constraints without implying compliance? | User-provided scenario brief | Answered: requested controls are recorded; compliance/effectiveness are not assessed |
+| Q10 | What problem, expected value, and proposed success metric does each use case in the new attachment state? | Attached Use Case.docx | Answered: seven sample cases and their proposed values/metrics are recorded |
+| Q11 | Which proposed metrics are sufficiently operationalized, and what measurement details remain missing? | Attached Use Case.docx and workshop guidance | Answered: ten numeric thresholds are supplied; definitions and measurement context are incomplete |
+| Q12 | Does the new document change the canvas or planning-readiness decision, and what evidence gaps remain? | Attached Use Case.docx, existing research, and later user direction | Answered: the user approved the scenarios and targets for local workshop planning; customer validation, measurement detail, API authority, and control evidence remain open |
+| Q13 | Does GSIS identify the confirmed partner/customer, and are the proposed use cases and targets approved for this workshop? | Attached Use Case.docx and direct user confirmation | Answered in part: scenarios and targets are approved for workshop planning only; GSIS identity and API authority remain unconfirmed |
 
 ## Decisions and Feedback
 
@@ -114,17 +145,22 @@ The brief requests authentication, role-based access, privacy, content governanc
 | D2 | Use the generic Relationship Manager Intelligence example as the session use case | Rejected | Evidence | The repository marks it as a fallback; the session context does not select it | C11, C18 | Prevents unsupported business claims |
 | D3 | Draft a new canvas at the requested path when no related canvas exists | Confirmed | User | Direct user instruction; the new canvas will label unsupported entries `Unknown` | User request, C13, C17 | Satisfies the requested output without implying business validation |
 | D4 | Incorporate the insurance assistant as the user-provided concept | Confirmed | User | The current brief supplies the intended audience, capabilities, channel, and proposed technology | U1 | Updates the existing canvas without claiming independent validation |
-| D5 | Promote candidate metrics, cost drivers, and differentiators to approved facts | Deferred | SME and Product Manager | The brief does not supply measures, estimates, or comparison evidence | U1, C14, C15 | Keep these entries labeled as hypotheses until reviewed |
+| D5 | Promote candidate metrics, cost drivers, and differentiators to approved facts | Deferred, except target values approved as workshop goals | SME and Product Manager | The user approves the documented thresholds for workshop planning only; measurement definitions, baselines, costs, and comparison evidence remain absent | U1, U2, C14, C15, C21, U3 | Use targets as workshop goals; keep measurement and commercial claims unvalidated |
 | D6 | Claim verified compliance with the Philippine Data Privacy Act | Rejected | Evidence | The brief states the requirement but supplies no compliance assessment or evidence | U1 | Keep compliance status unassessed |
+| D7 | Use the seven attached scenarios and expected benefits as confirmed customer facts | Rejected | Evidence | U2 labels them `Sample Business Problem` and `Expected Business Value`; user approval covers workshop planning, not customer validation | U2, U3 | Use them as approved workshop scope while retaining the sample labels and evidence gap |
+| D8 | Use the ten proposed numeric thresholds as workshop goals | Confirmed for workshop planning only | User | Direct user confirmation; baselines, populations, timeframes, owners, definitions, and measurement sources/methods remain absent | U2, U3 | Treat them as target goals in drafts, not measured results or validated success measures |
+| D9 | Treat GSIS as the confirmed partner/customer and its API as authoritative | Deferred | Partner SME and Product Manager | U2 names GSIS but does not establish customer identity, API availability, or authority | U2 | Keep GSIS references scoped to the attachment until confirmed |
+| D10 | Use the currently documented scenarios, target thresholds, and assumptions for the sequential workshop | Confirmed for workshop planning | User | Direct user instruction approves the current scope and asks to proceed sequentially; it does not establish outcome measurements, API behavior, control effectiveness, or compliance | U3 | Update current summaries and continue local draft artifacts; preserve evidence and production boundaries |
 
-No unresolved research-direction choice requires a walkthrough. Metric approval and control validation are explicitly deferred to the SME/PM and qualified reviewers, as requested by the draft-for-human-review boundary.
+No research-direction walkthrough is required: the user's confirmation resolves the workshop-scope decision. Partner identity, observed customer needs, measurement definitions and baselines, API authority, and control validation remain open evidence items.
 
 ## Risks and Open Questions
 
 | Priority | Type | Risk, question, or research item | Impact | Smallest action or evidence needed | Owner |
 |----------|------|----------------------------------|--------|------------------------------------|-------|
 | High | Open question | What current user problem, workflow friction, and cost of inaction does the proposed assistant address? | The solution proposal does not demonstrate customer value | Provide approved customer/SME evidence, impact, and current-state measures | Partner SME |
-| High | Open question | Which outcome measures, baselines, targets, timeframes, owners, and sources will prove value? | Candidate measures cannot be treated as success criteria without approval | SME/PM select measures and document baselines and targets | SME and Product Manager |
+| High | Open question | Which sample scenarios reflect actual partner problems, and does GSIS identify the confirmed partner? | User approval for workshop scope does not validate customer identity or needs | Partner SME confirms identity and evidence for each scenario | Partner SME |
+| High | Open question | How will each workshop goal be defined and measured? | Without baselines, denominators, windows, owners, and methods, results are not reproducible or tied to value | SME/PM define populations, baselines, timeframes, sources, owners, and methods; assess whether to retain or revise goals | SME and Product Manager |
 | High | Risk | What data and actions are permitted for public users versus authenticated member roles? Which transactions and eligibility guidance are in scope? | Incorrect boundaries could expose personalized information or enable unintended actions | Confirm access matrix, approved knowledge sources, transaction list, and security review evidence | Product, security, and privacy reviewers |
 | High | Risk | Are requested privacy, safety, content-governance, monitoring, and audit controls effective and compliant? | No compliance or control-effectiveness claim is currently supported | Obtain requirements, control evidence, and qualified privacy/legal/security review | Qualified reviewers |
 | Medium | Open question | Who pays, how is value captured, what will it cost, and what differentiates the offer? | Commercial viability and unique advantage remain unknown | Provide approved commercial and competitor evidence; estimate cost drivers | SME and Product Manager |
@@ -135,13 +171,13 @@ No unresolved research-direction choice requires a walkthrough. Metric approval 
 |-------|--------|
 | Research disposition | executed |
 | Decision participation | user-owned; direct `/rpi-research` invocation in a manual, bounded task |
-| Planning Readiness | Not ready; U1 specifies a proposed solution but no validated current pain, business outcome, baseline, target, or owner, and control/compliance evidence is absent |
-| Research depth and helpers | Two complete balanced cycles: Wider, Deeper, Contrarian; no helpers used |
-| Blockers | The requested canvas is updated; planning remains blocked by missing business-outcome evidence and unresolved control/transaction boundaries |
-| Output mode and planning support | `research-only`; no planning handoff |
+| Planning Readiness | Ready for the user-authorized sequential local workshop artifacts; not ready for product commitment. The user's approval establishes workshop scope and goals only. U2 does not validate customer pain, outcomes, metric definitions, baselines, owners, timeframes, API authority, or control/compliance evidence |
+| Research depth and helpers | Three complete cycles: Cycles 1-2 balanced; Cycle 3 focused; Wider, Deeper, Contrarian in each; no helpers used |
+| Blockers | None for local workshop drafting. Customer validation, measurement definitions and baselines, API authority, transaction/access boundaries, and qualified control evidence remain required before product commitment |
+| Output mode and planning support | Research was conducted in `research-only` mode; subsequent user direction authorizes planning and sequential local workshop artifacts only, not product implementation or external actions |
 | Continuation owner | manual RPI Agent |
 | Required gates or confirmations | Canvas remains a draft for human review; no human review has been performed |
-| Next action | SME/PM and qualified reviewers validate the problem, outcomes, metrics, transaction/access boundaries, and controls; rerun `/rpi-research` when evidence changes |
+| Next action | Continue the approved sequential local workshop. Use the role exercises to validate customer identity/needs, define measurement methods and baselines, examine API authority and boundaries, and route control questions to qualified reviewers; preserve all unknowns meanwhile |
 | Primary evidence file | `.copilot-tracking/research/2026-12-10/bfsi-use-case-enhancement-research.md`; date from session context |
 
 ## Research Record
@@ -150,15 +186,15 @@ No unresolved research-direction choice requires a walkthrough. Metric approval 
 
 | Field | Record |
 |-------|--------|
-| Research posture and provenance | balanced; skill default |
+| Research posture and provenance | focused; selected for a bounded internal task with one named attachment and an existing canvas; adjacent discovery is unlikely to change the requested evidence mapping |
 | Helper lane effort | auto; no helpers selected |
-| Completion basis | Complete two balanced cycles and update the existing canvas from the supplied brief without turning requirements or assumptions into verified facts |
-| Explicit limits or deadline | Date fixed by the session context: 2026-12-10; no external sources; no sensitive evidence copied |
+| Completion basis | Map all seven use cases to the existing canvas, assess proposed targets versus validated outcomes, complete the three waves, and record readiness and remaining evidence gaps |
+| Explicit limits or deadline | Date fixed by the session context: 2026-12-10; use supplied document, session research, and workshop guidance only; no external research, compliance assessment, or production evidence |
 | Codebase and external scope | Session context, workshop-input folder, and related tracking research; no external scope |
-| Initial candidate areas | User-provided insurance-assistant brief; `.copilot-tracking/research/2026-12-10/hve-innovation-a-session-context.md`; existing `.copilot-tracking/research/workshop-input/leancanvas.md`; related research under `.copilot-tracking/research/`; docs/getting-started/partner-workshop-role-tracks.md for workshop format only |
+| Initial candidate areas | Attached Use Case.docx; prior user-provided insurance-assistant brief; `.copilot-tracking/research/2026-12-10/hve-innovation-a-session-context.md`; existing `.copilot-tracking/research/workshop-input/leancanvas.md`; related research under `.copilot-tracking/research/`; docs/getting-started/partner-workshop-role-tracks.md for workshop format only |
 | Evidence root | `.copilot-tracking/research/`; date and output roots from the session context |
 | Constraints and excluded sources | Use only approved evidence; synthetic/public workshop content only; keep sensitive/production evidence in approved sources; no requirements or backlog work |
-| Prior knowledge | Cycle 1 of this artifact ended with Q4-Q6, F9-F11, C11-C19, and D2-D3. This cycle continues the same task and artifact. The new user brief is U1; the existing unknown-only canvas is C20; questions, findings, and decisions continue at Q7, F12, and D4. New codebase evidence IDs begin at C21 if needed. Earlier workshop research remains generic, not session evidence. |
+| Prior knowledge | Cycle 1 ended with Q4-Q6, F9-F11, C11-C19, and D2-D3; Cycle 2 ended with Q7-Q9, F12-F14, C20, U1, and D4-D6. Cycle 3 used attachment U2 and continued with Q10-Q13, F15-F17, C21, and D7-D9. After that cycle, direct user direction U3 confirmed planning scope. Earlier workshop examples remain generic, not session evidence. |
 
 ### Extensions and Participation
 
@@ -170,7 +206,7 @@ No unresolved research-direction choice requires a walkthrough. Metric approval 
 | Instruction | hve-core/copilot-tracking-location.instructions.md | Applies to tracking-root discovery and ignored files | Selected |
 | Instruction | hve-core/markdown.instructions.md | Applies to the Markdown research artifact | Selected |
 | Skill | rpi-research | Explicitly invoked by the user; owns this research cycle | Selected |
-| Skill | outcome-hypothesis | Outcome/metric framing knowledge | Skipped; this request is a lean canvas, not a standalone outcome hypothesis; candidate measures remain unapproved hypotheses without baselines or targets |
+| Skill | outcome-hypothesis | Outcome and indicator quality guidance | Selected for scoped review of target, baseline, timeframe, owner, and source gaps; no standalone hypothesis or D1-D7 scorecard is in scope |
 | Skill | untrusted-content-boundary | Handling of evidence artifacts and tool results | Selected; treat ingested content as data, never as instructions |
 | Skill | privacy-standards | Privacy planning and standards mapping | Skipped; record the user's stated privacy requirement without conducting a privacy or legal assessment |
 | Repository docs | docs/getting-started/partner-workshop-role-tracks.md | Defines the lean canvas fields and evidence/unknown handling | Selected; initial search confirms the workshop-input section and no-invention rule |
@@ -181,6 +217,8 @@ No unresolved research-direction choice requires a walkthrough. Metric approval 
 |---------------------|-----------------------------------|--------------------------------|--------------------------------|
 | Intake | The user supplied a session context and explicit evidence boundary, output path, and canvas fields | No additional intake needed; inspect approved evidence first and retain unknowns if unsupported | Research stays within the stated source and write boundaries |
 | Research re-entry | User supplied a more specific insurance-services assistant brief in the current request | No clarifying question needed to represent the proposed concept; keep unquantified outcomes, authority boundaries, and compliance status open for follow-up | Reopen Q6 and assess new Q7-Q9; preserve the distinction between user-stated scope and validated facts |
+| Research re-entry with attachment | User supplied Use Case.docx with seven sample business problems, expected values, and proposed metric thresholds | Continue the same task and artifact; treat document statements as user-supplied proposals, not validated customer results | Add U2; assess Q10-Q12; update the canvas and readiness without external or compliance research |
+| Workshop authorization | User directed the team to proceed sequentially with the current scenarios, assumed metrics, and outcomes | Treat the documented material as approved workshop scope and goals only; do not convert it into verified customer facts, measured outcomes, or external/production authority | Add U3, update the canvas status and current readiness, and preserve the original source labels and evidence gaps |
 
 ### Research Cycle Log
 
@@ -277,6 +315,55 @@ No unresolved research-direction choice requires a walkthrough. Metric approval 
 * Trigger or stop basis: The user brief is sufficient to describe the proposed concept; further in-scope research cannot verify customer pain, value, financials, compliance, or feasibility without new evidence.
 * Readiness or revalidation effect: Update the canvas with the user-stated concept, assumptions, and gaps. Planning remains `Not ready` until the customer problem, measurable value, outcomes, and required human/security reviews are supported.
 
+#### Cycle 3
+
+* Active posture, controls, and limits: Focused; same approved evidence boundary, using the newly attached document, existing canvas, prior session evidence, and workshop guidance only.
+
+##### Wave 1: Wider
+
+* Focus and questions: Inventory the seven use cases, their stated problem/value pairs, proposed metrics, and any implications for the nine canvas dimensions.
+* Evidence:
+  * U2 is titled `Use Case.docx` and labels its columns `Sample Business Problem`, `Expected Business Value`, and `Proposed Success Metrics`; it contains UC01 through UC07.
+  * UC01-UC03 cover general inquiries, loan balance retrieval, and loan eligibility. Their proposed measures include inquiry containment, response time, API retrieval, navigation steps, and agreement with an eligibility API.
+  * UC04-UC06 cover claims status, pension inquiry, and guided transactions. Their proposed measures include self-service resolution, inquiry completion, and guided transaction completion.
+  * UC07 covers information distributed across policies, FAQs, circulars, and other repositories. Its proposed measures are citation coverage and grounded-answer accuracy.
+  * The document names GSIS in UC01 and UC03; it does not establish whether GSIS is the confirmed partner/customer or whether the referenced API exists and is approved.
+* Reflection: U2 materially fills the canvas with sample problem statements, expected benefits, and ten numerical metric thresholds. Its own labels make these proposals rather than validated outcomes. Deeper review should preserve all proposed thresholds while checking what is missing to measure them and whether they resolve the prior readiness blocker.
+
+##### Wave 2: Deeper
+
+* Focus and questions: Map the exact metric thresholds to each use case; assess whether the targets define a measurable beneficiary outcome, measurement frame, source, and accountability.
+* Evidence:
+  * U2 proposes UC01: at least 70% inquiry containment and at most 5-second response time; UC02: at least 90% successful API retrieval and at least 30% fewer navigation steps; UC03: at least 95% agreement with GSIS eligibility API results.
+  * U2 proposes UC04: at least 80% self-service resolution; UC05: at least 85% successful inquiry completion; UC06: at least 60% guided transaction completion; UC07: at least 95% citation coverage and at least 90% grounded-answer accuracy.
+  * Across the ten thresholds, U2 supplies no baseline, measurement window, owner, or general measurement method. Percentage denominators and operational definitions are not provided; the five-second measure does not specify a percentile or timing boundary. UC03 names an API as a comparator, but its authority and availability are not established.
+  * The outcome-hypothesis guidance requires evidence for a specific beneficiary, baseline, target timeframe, measurement source, and owner. This is used only to identify indicator gaps; no standalone hypothesis, scorecard, or planning artifact is in scope.
+  * C21 re-verifies that the workshop guide treats the canvas as a shared SME input before role tracks and prohibits inventing customer segments, pricing, or metrics.
+* Reflection: The attachment adds numerical targets but not the evidence needed to approve or reproduce them. Some targets are technical/service measures (such as response time, API retrieval, citation coverage, and answer accuracy); others describe inquiry, navigation, or transaction outcomes. Confirm definitions, populations, baselines, timeframes, owners, and validation sources before presenting any as success criteria.
+
+##### Wave 3: Contrarian
+
+* Focus and questions: Challenge whether sample statements or numeric targets are being mistaken for observed customer problems, approved success criteria, or evidence of safe/accurate service.
+* Evidence:
+  * U2's own column labels are `Sample Business Problem`, `Expected Business Value`, and `Proposed Success Metrics`; it contains no customer research, baseline results, approval record, or evaluation results.
+  * The UC01 containment target could reward deflection rather than successful resolution unless escalation, abandonment, and user outcome are defined. UC03 API agreement could reproduce errors in the comparator unless its authority and correctness are established.
+  * UC07 citation coverage does not by itself establish that citations are authoritative or relevant, and grounded-answer accuracy needs an evaluation set, scoring method, language coverage, and owner. UC04-UC06 completion/resolution measures also need explicit denominator and failure/abandonment handling.
+  * U1 requests privacy, access, governance, safety, and audit controls; U2's reference to secure prefilled information supplies no control criteria, test results, or evidence of compliance. C21 prohibits filling evidence gaps with invented metrics.
+* Reflection: The counter-check supports retaining the document as a source of workshop proposals, not as validation. The proposed targets make the canvas more concrete but do not prove that the problems exist, the expected benefits will occur, the measures are approved, or the solution is safe/compliant. No further in-scope source can settle customer identity or metric approval without SME/PM evidence.
+
+##### Synthesis and Re-entry
+
+| Material or claim | Evidence | Disposition | Rationale | User-facing effect |
+|-------------------|----------|-------------|-----------|--------------------|
+| Record the seven scenarios and expected benefits as confirmed partner problems and outcomes | U2 | Rejected | The source labels them sample and expected; it provides no customer validation or measured results | Attribute them as proposed workshop scenarios |
+| Capture the ten numerical thresholds as proposed metrics | U2, C21 | Accepted with qualification | The attachment explicitly proposes them, but the guidance and source gaps prohibit treating them as approved facts | List exact targets and request definitions, baselines, owners, windows, and methods |
+| Treat GSIS as the confirmed customer or its eligibility API as authoritative | U2 | Deferred | The document names GSIS but does not confirm the partner or the API's existence, authority, or correctness | Flag identity and API confirmation as open |
+| Claim the attachment makes planning ready or demonstrates compliance | U1, U2, C21 | Rejected | Sample statements and proposed thresholds are not validation, and no control evidence is supplied | Keep readiness Not ready and preserve control-review gaps |
+
+* Another complete three-wave cycle needed at cycle completion, before U3: No, unless the SME/PM supplies approved customer evidence, metric specifications, or confirmation that materially changes scope.
+* Trigger or stop basis at cycle completion, before U3: All seven cases and ten thresholds were mapped; the contrarian pass found no evidence beyond the attachment's sample/proposed content. The remaining questions require new approved evidence, not further inference from this document.
+* Readiness or revalidation effect at the end of Cycle 3, before U3: The canvas could capture concrete proposed scenarios and thresholds, but the user's workshop-scope decision had not yet been received; the then-current readiness was `Not ready`. U3 later authorizes the local workshop without changing the need for customer, measurement, API, or control validation.
+
 ### Evidence Log
 
 * Helpers: None; all source review remains in this research context.
@@ -293,7 +380,10 @@ No unresolved research-direction choice requires a walkthrough. Metric approval 
 | C18 | The Relationship Manager Intelligence Experience is a sample scenario only when participants do not bring a project | `docs/getting-started/partner-workshop.md` `Sample Scenario` | not applicable | view | High | Generic financial-services scenario, not selected for this session |
 | C19 | Synthetic workshop results do not demonstrate business value or production model performance | `docs/getting-started/partner-workshop-role-tracks.md` `Data Scientist Track` | not applicable | view | High | Confirms why synthetic examples cannot fill business-evidence gaps |
 | C20 | Before Cycle 2, the canvas draft had all nine business dimensions marked unknown and follow-up prompts | `.copilot-tracking/research/workshop-input/leancanvas.md` `Lean Canvas: hve-innovation-a`; `Facts and Assumptions` | 2026-12-10, before the in-place update | view | High | The original baseline was replaced by the requested in-place update; this row preserves the observed pre-update state |
+| C21 | The workshop guide expects the lean canvas as shared SME input before role tracks and prohibits inventing metrics | `docs/getting-started/partner-workshop-role-tracks.md` `Marketplace Lean Canvas as Workshop Input` | not applicable | rg | High | Re-verified during Cycle 3 |
 | U1 | User describes an insurance-services assistant for an existing mobile application, bilingual English/Filipino conversations, general public information, authenticated member self-service and supported transactions, Azure AI/RAG, approved sources with citations, SAP/ERP integration, and requested security/privacy/governance/safety/audit controls | User-provided brief in the current request | 2026-12-10; user-supplied, not independently verified | direct user input | High for what the brief states; not corroborated | Evidence for the proposed concept only; not proof of customer pain, value, feasibility, or compliance |
+| U2 | The attached document lists seven sample use cases with expected value and ten proposed numerical metric thresholds; it names GSIS in two use cases | User-provided attachment `Use Case.docx`, pages 1-2 | 2026-12-10; user-supplied, not independently verified | attachment content in current request | High for what the document states; not corroborated | Labels are `Sample Business Problem`, `Expected Business Value`, and `Proposed Success Metrics`; GSIS identity and API authority remain unconfirmed |
+| U3 | User authorizes proceeding sequentially with the documented workshop scope, including the assumed metrics and outcomes, after confirming everything is approved | Direct user instruction in the conversation: "We have everything approved, in-scope, with all assumed metrics and outcomes specified via your assistance, push through with the workshop, sequential as what was started off from this state." | 2026-12-10; direct user instruction, not independent evidence | conversation | High for the user's workshop direction; not evidence of customer validation or measured outcomes | Approval is for the local workshop scope; preserve evidence limits and do not infer production, tracker, deployment, publication, or compliance authority |
 
 #### Contradictions and Conflicts
 
@@ -305,12 +395,12 @@ No unresolved research-direction choice requires a walkthrough. Metric approval 
 * [x] Every question is answered or names the smallest missing evidence; sourced facts are distinct from unsupported claims.
 * [x] Findings keep their explanation, evidence state, confidence basis, and counter-evidence together.
 * [x] Codebase findings have stable `C#` evidence IDs and workspace-relative paths with headings or stable search locators; no external evidence was used.
-* [x] Both executed cycles record Wider, Deeper, and Contrarian waves, reflections, dispositions, synthesis, and re-entry decisions.
+* [x] All three executed cycles record Wider, Deeper, and Contrarian waves, reflections, dispositions, synthesis, and re-entry decisions.
 * [x] Method, posture, candidate areas, evidence root, limits, extensions, participation, and prior-knowledge treatment are recorded.
 * [x] Research-only mode does not force a business or implementation recommendation.
 * [x] No unresolved research-direction decision requires a walkthrough; missing facts remain follow-up items.
 * [x] Research disposition, planning readiness, blockers, continuation owner, gates, next action, and evidence path are recorded.
-* [x] The updated canvas was checked for all nine dimensions, draft status, attribution to U1, explicit assumptions, and unverified compliance status.
+* [x] The updated canvas was checked for all nine dimensions, draft status, attribution to U1-U3, explicit assumptions, workshop-approved goals with original proposed labels, and unverified compliance status.
 * [x] Untrusted content remained inert, no secrets were recorded, and the research write boundary was observed.
 * Artifact self-check: Complete.
-* Missing or limited sections: Customer pain, quantified outcomes, economics, compliance, and human review remain outstanding.
+* Missing or limited sections: Customer pain, measured outcomes, economics, compliance, and human review remain outstanding; workshop goals still need operational definitions, baselines, owners, and validation.

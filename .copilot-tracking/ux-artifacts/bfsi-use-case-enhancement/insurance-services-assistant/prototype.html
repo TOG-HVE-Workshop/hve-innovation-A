@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insurance Services Assistant — Workshop Prototype</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+      line-height: 1.5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    header,
+    main {
+      width: min(100% - 2rem, 56rem);
+      margin-inline: auto;
+    }
+
+    header {
+      padding-block: 1.5rem 1rem;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 0.25rem;
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+    }
+
+    main {
+      display: grid;
+      gap: 1rem;
+      padding-bottom: 2rem;
+    }
+
+    section,
+    .notice,
+    .answer-card,
+    .fixture-card {
+      border: 1px solid #c9d2e3;
+      border-radius: 0.75rem;
+      background: #fff;
+      padding: 1rem;
+    }
+
+    .notice {
+      border-color: #8a4c00;
+      background: #fff7e8;
+      color: #512d00;
+      font-weight: 700;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+
+    label,
+    legend {
+      font-weight: 650;
+    }
+
+    input,
+    select,
+    button {
+      font: inherit;
+    }
+
+    input[type="text"],
+    select {
+      display: block;
+      width: 100%;
+      min-height: 2.75rem;
+      margin-top: 0.35rem;
+      border: 1px solid #596579;
+      border-radius: 0.4rem;
+      padding: 0.55rem 0.65rem;
+      background: #fff;
+      color: #172033;
+    }
+
+    fieldset {
+      min-width: 0;
+      border: 1px solid #c9d2e3;
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+    }
+
+    fieldset label {
+      display: block;
+      margin-top: 0.5rem;
+      font-weight: 450;
+    }
+
+    button {
+      min-height: 2.75rem;
+      border: 2px solid #174ea6;
+      border-radius: 0.45rem;
+      padding: 0.5rem 0.85rem;
+      background: #174ea6;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: #fff;
+      color: #174ea6;
+    }
+
+    button:disabled {
+      border-color: #596579;
+      background: #596579;
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: 3px solid #8a4c00;
+      outline-offset: 3px;
+    }
+
+    .button-row,
+    .sample-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-block: 0.75rem;
+    }
+
+    .answer-card {
+      margin-top: 1rem;
+      background: #f8faff;
+    }
+
+    .answer-card[hidden],
+    [hidden] {
+      display: none !important;
+    }
+
+    .muted {
+      color: #43506a;
+    }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid #596579;
+      border-radius: 999px;
+      padding: 0.1rem 0.55rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .fixture-card {
+      border-style: dashed;
+      background: #f8faff;
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: minmax(8rem, 1fr) 2fr;
+      gap: 0.4rem 1rem;
+      margin-bottom: 0;
+    }
+
+    dt {
+      font-weight: 700;
+    }
+
+    dd {
+      margin: 0;
+    }
+
+    a {
+      color: #174ea6;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.15em;
+    }
+
+    footer {
+      border-top: 1px solid #c9d2e3;
+      padding-top: 1rem;
+    }
+
+    @media (max-width: 35rem) {
+      header,
+      main {
+        width: min(100% - 1rem, 56rem);
+      }
+
+      section,
+      .notice,
+      .answer-card,
+      .fixture-card {
+        padding: 0.8rem;
+      }
+
+      dl {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+      }
+
+      dd {
+        margin-bottom: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="notice" role="note">DRAFT FOR HUMAN REVIEW — Non-production workshop prototype, not a real service. All member values and source references below are synthetic. No authentication, AI, SAP, API, or external service is connected.</p>
+    <h1>Insurance Services Assistant</h1>
+    <p class="muted">Explore a proposed public inquiry and member self-service experience. This page runs locally and does not save or send your inputs.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="setup-title">
+      <h2 id="setup-title">Choose a simulated experience</h2>
+      <div class="controls">
+        <label for="language">Response language
+          <select id="language">
+            <option value="en">English</option>
+            <option value="fil">Filipino</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Experience mode</legend>
+          <label><input type="radio" name="mode" value="public" checked> Public user</label>
+          <label><input type="radio" name="mode" value="member"> Demo member (simulation only)</label>
+        </fieldset>
+      </div>
+      <p id="mode-note" class="muted" role="status" aria-live="polite">Public mode shows no member data. Demo member mode is a visual simulation, not authentication or authorization.</p>
+    </section>
+
+    <section aria-labelledby="question-title">
+      <h2 id="question-title">Ask a question</h2>
+      <p class="muted">Responses are fixed examples. No model or knowledge service receives the question.</p>
+      <form id="question-form">
+        <label for="question">Your question</label>
+        <input id="question" name="question" type="text" autocomplete="off" required aria-describedby="question-help">
+        <p id="question-help" class="muted">Try a general question or ask about a member account to see the access boundary.</p>
+        <div class="button-row">
+          <button type="submit">Show simulated answer</button>
+          <button class="secondary" id="unsupported-example" type="button">Show unsupported-answer state</button>
+        </div>
+      </form>
+
+      <article id="answer-card" class="answer-card" aria-labelledby="answer-title" role="status" aria-live="polite" hidden>
+        <h3 id="answer-title">Simulated response</h3>
+        <p id="answer-text" lang="en"></p>
+        <p id="citation-row" hidden><strong>Example citation:</strong> <a href="#synthetic-source" id="citation-link">SIM-KB-01</a> <span class="tag">synthetic placeholder</span></p>
+      </article>
+    </section>
+
+    <section id="member-section" aria-labelledby="member-title" hidden>
+      <h2 id="member-title">Demo member self-service</h2>
+      <p class="muted">All results are invented workshop fixtures. Selecting this mode does not authenticate anyone and does not grant real access.</p>
+      <label><input id="simulate-outage" type="checkbox"> Simulate an unavailable service</label>
+      <div class="button-row">
+        <button id="loan-button" type="button">Show synthetic loan balance</button>
+        <button id="claim-button" class="secondary" type="button">Show synthetic claim status</button>
+      </div>
+      <div id="member-result" role="status" aria-live="polite"></div>
+      <div id="member-data" class="fixture-card" hidden>
+        <h3 id="member-data-title"></h3>
+        <p id="member-data-value"></p>
+        <p class="muted">Synthetic fixture only; not a real member result.</p>
+      </div>
+    </section>
+
+    <section id="transaction-section" aria-labelledby="transaction-title" hidden>
+      <h2 id="transaction-title">Guided transaction preview</h2>
+      <p class="muted">The sample action is simulated in this page only. It will not contact a service or change an account.</p>
+      <button id="prepare-transaction" type="button">Prepare a sample statement request</button>
+      <div id="transaction-preview" class="answer-card" hidden>
+        <h3>Review before confirming</h3>
+        <p>Sample action: request a copy of a pension statement. No personal data is used.</p>
+        <div class="button-row">
+          <button id="confirm-transaction" type="button">Confirm simulated request</button>
+          <button id="cancel-transaction" class="secondary" type="button">Cancel</button>
+        </div>
+      </div>
+      <p id="transaction-result" role="status" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="support-title">
+      <h2 id="support-title">Human support and service failure</h2>
+      <p id="support-note" class="muted">Use this control to see an escalation message. It does not contact a person or create a case.</p>
+      <div class="button-row">
+        <button id="escalate-button" class="secondary" type="button">Show escalation message</button>
+      </div>
+      <p id="support-result" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer id="synthetic-source">
+      <h2>Source and prototype boundary</h2>
+      <p><span class="tag">SIM-KB-01</span> Synthetic citation placeholder. It is not an approved policy, benefit, loan, pension, or claims source.</p>
+      <p class="muted">Language selection demonstrates response display only. No approved, versioned, SME-adjudicated evaluation set has been supplied or run. This prototype does not establish user needs, accessibility conformance, data protection compliance, API authority, security controls, or production performance.</p>
+    </footer>
+  </main>
+
+  <script>
+    const language = document.getElementById("language");
+    const questionForm = document.getElementById("question-form");
+    const questionInput = document.getElementById("question");
+    const answerCard = document.getElementById("answer-card");
+    const answerText = document.getElementById("answer-text");
+    const citationRow = document.getElementById("citation-row");
+    const memberSection = document.getElementById("member-section");
+    const transactionSection = document.getElementById("transaction-section");
+    const memberData = document.getElementById("member-data");
+    const memberDataTitle = document.getElementById("member-data-title");
+    const memberDataValue = document.getElementById("member-data-value");
+    const memberResult = document.getElementById("member-result");
+    const outageToggle = document.getElementById("simulate-outage");
+    const transactionPreview = document.getElementById("transaction-preview");
+    const transactionResult = document.getElementById("transaction-result");
+    const supportResult = document.getElementById("support-result");
+
+    const responses = {
+      en: {
+        general: "Illustrative response only: an answer grounded in an approved service source would appear here. This prototype contains no partner policy or service content.",
+        unsupported: "I cannot verify an answer from approved sources in this prototype. No factual policy or service answer is provided.",
+        memberBoundary: "Member-specific information is not available in public mode. This prototype has no sign-in or authentication.",
+        unavailable: "The simulated service is unavailable. The requested result could not be verified, and no member data is shown.",
+        loan: "A synthetic demo result is shown below. This is not a real account balance.",
+        claim: "A synthetic demo result is shown below. This is not a real claim status.",
+        transactionConfirmed: "Simulated only: the sample request was confirmed in this page. No backend or external action occurred.",
+        transactionCancelled: "The simulated request was cancelled. No backend or external action occurred.",
+        escalation: "This is a mock escalation state. No person was contacted and no case was created.",
+        outageEnabled: "Mock outage enabled. The next member lookup will fail safely.",
+        outageDisabled: "Mock outage disabled.",
+        loanTitle: "Sample loan balance",
+        loanValue: "PHP 12,345.00 — synthetic fixture only",
+        claimTitle: "Sample claim status",
+        claimValue: "Processing — synthetic fixture only"
+      },
+      fil: {
+        general: "Halimbawang tugon lamang: dito ipapakita ang sagot na batay sa aprubadong sanggunian ng serbisyo. Walang patakaran o nilalaman ng serbisyo ng partner sa prototype na ito.",
+        unsupported: "Hindi ko mabe-verify ang sagot mula sa mga aprubadong sanggunian sa prototype na ito. Walang ibinigay na makatotohanang sagot tungkol sa patakaran o serbisyo.",
+        memberBoundary: "Hindi makukuha ang impormasyon ng miyembro sa pampublikong mode. Walang pag-sign in o pagpapatunay ng pagkakakilanlan sa prototype na ito.",
+        unavailable: "Hindi available ang ginayang serbisyo. Hindi mabe-verify ang hiniling na resulta at walang ipinakitang datos ng miyembro.",
+        loan: "Ipinapakita sa ibaba ang sintetikong resulta ng demo. Hindi ito totoong balanse ng account.",
+        claim: "Ipinapakita sa ibaba ang sintetikong resulta ng demo. Hindi ito totoong estado ng claim.",
+        transactionConfirmed: "Simulation lamang: kinumpirma ang halimbawang kahilingan sa pahinang ito. Walang backend o panlabas na aksiyong naganap.",
+        transactionCancelled: "Kinansela ang ginayang kahilingan. Walang backend o panlabas na aksiyong naganap.",
+        escalation: "Ginayang estado lamang ito ng pag-escalate. Walang taong kinontak at walang kasong ginawa.",
+        outageEnabled: "Pinagana ang ginayang aberya. Mabibigo nang ligtas ang susunod na paghahanap ng impormasyon ng miyembro.",
+        outageDisabled: "Hindi pinagana ang ginayang aberya.",
+        loanTitle: "Halimbawang balanse ng loan",
+        loanValue: "PHP 12,345.00 — sintetikong halimbawa lamang",
+        claimTitle: "Halimbawang estado ng claim",
+        claimValue: "Pinoproseso — sintetikong halimbawa lamang"
+      }
+    };
+
+    function currentLanguage() {
+      return language.value === "fil" ? "fil" : "en";
+    }
+
+    function showAnswer(message, hasCitation = false) {
+      const selectedLanguage = currentLanguage();
+      answerText.lang = selectedLanguage;
+      answerText.textContent = message;
+      citationRow.hidden = !hasCitation;
+      answerCard.hidden = false;
+    }
+
+    function selectedMode() {
+      return document.querySelector('input[name="mode"]:checked').value;
+    }
+
+    function updateMode() {
+      const isMember = selectedMode() === "member";
+      memberSection.hidden = !isMember;
+      transactionSection.hidden = !isMember;
+      memberData.hidden = true;
+      memberResult.textContent = "";
+      transactionPreview.hidden = true;
+      transactionResult.textContent = "";
+      supportResult.textContent = "";
+      document.getElementById("mode-note").textContent = isMember
+        ? "Demo member mode is a visual simulation only; it is not authentication or authorization."
+        : "Public mode shows no member data. Demo member mode is a visual simulation, not authentication or authorization.";
+    }
+
+    questionForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const question = questionInput.value.trim();
+      if (!question) {
+        questionInput.focus();
+        return;
+      }
+
+      const memberRequest = /\b(balance|loan|claim|pension|eligib\w*|account|transaction|balanse|pensyon|utang)\b/i.test(question);
+      if (memberRequest && selectedMode() === "public") {
+        showAnswer(responses[currentLanguage()].memberBoundary);
+        return;
+      }
+
+      if (outageToggle.checked && selectedMode() === "member") {
+        showAnswer(responses[currentLanguage()].unavailable);
+        return;
+      }
+
+      showAnswer(responses[currentLanguage()].general, true);
+    });
+
+    document.getElementById("unsupported-example").addEventListener("click", () => {
+      showAnswer(responses[currentLanguage()].unsupported);
+    });
+
+    document.querySelectorAll('input[name="mode"]').forEach((input) => {
+      input.addEventListener("change", updateMode);
+    });
+
+    language.addEventListener("change", () => {
+      questionInput.lang = currentLanguage();
+    });
+
+    outageToggle.addEventListener("change", () => {
+      memberData.hidden = true;
+      memberResult.lang = currentLanguage();
+      memberResult.textContent = responses[currentLanguage()][outageToggle.checked ? "outageEnabled" : "outageDisabled"];
+    });
+
+    function showMemberResult(kind) {
+      memberData.hidden = true;
+      const copy = responses[currentLanguage()];
+      memberResult.lang = currentLanguage();
+      if (outageToggle.checked) {
+        memberResult.textContent = copy.unavailable;
+        return;
+      }
+      memberDataTitle.lang = currentLanguage();
+      memberDataValue.lang = currentLanguage();
+      memberDataTitle.textContent = kind === "loan" ? copy.loanTitle : copy.claimTitle;
+      memberDataValue.textContent = kind === "loan" ? copy.loanValue : copy.claimValue;
+      memberData.hidden = false;
+      memberResult.textContent = kind === "loan" ? copy.loan : copy.claim;
+    }
+
+    document.getElementById("loan-button").addEventListener("click", () => showMemberResult("loan"));
+    document.getElementById("claim-button").addEventListener("click", () => showMemberResult("claim"));
+
+    document.getElementById("prepare-transaction").addEventListener("click", () => {
+      transactionPreview.hidden = false;
+      transactionResult.textContent = "";
+      document.getElementById("confirm-transaction").focus();
+    });
+
+    document.getElementById("confirm-transaction").addEventListener("click", () => {
+      transactionPreview.hidden = true;
+      transactionResult.lang = currentLanguage();
+      transactionResult.textContent = responses[currentLanguage()].transactionConfirmed;
+      document.getElementById("prepare-transaction").focus();
+    });
+
+    document.getElementById("cancel-transaction").addEventListener("click", () => {
+      transactionPreview.hidden = true;
+      transactionResult.lang = currentLanguage();
+      transactionResult.textContent = responses[currentLanguage()].transactionCancelled;
+      document.getElementById("prepare-transaction").focus();
+    });
+
+    document.getElementById("escalate-button").addEventListener("click", () => {
+      supportResult.lang = currentLanguage();
+      supportResult.textContent = responses[currentLanguage()].escalation;
+    });
+  </script>
+</body>
+</html>

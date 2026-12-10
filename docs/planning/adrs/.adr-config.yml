@@ -1,0 +1,6 @@
+project_slug: bfsi-use-case-enhancement
+owner: TOG-HVE-Workshop
+default_status: proposed
+decision_id_format: NNNN
+template_source: madr-v4
+last_decision_id: '0001'

@@ -5,14 +5,14 @@
   "parent_task": null,
   "child_tasks": [],
   "mode": "manual",
-  "active_phase": "Research",
-  "status": "completed",
-  "session_status": "stopped",
+  "active_phase": "Implement",
+  "status": "active",
+  "session_status": "running",
   "artifact_paths": {
     "research": ".copilot-tracking/research/2026-12-10/bfsi-use-case-enhancement-research.md",
-    "plan": null,
-    "critique": null,
-    "changes": null,
+    "plan": ".copilot-tracking/plans/2026-12-10/bfsi-use-case-enhancement-plan.md",
+    "critique": ".copilot-tracking/reviews/plans/2026-12-10/bfsi-use-case-enhancement-plan-critique.md",
+    "changes": ".copilot-tracking/changes/2026-12-10/bfsi-use-case-enhancement-changes.md",
     "review": null
   },
   "documents": {
@@ -22,9 +22,15 @@
       ".copilot-tracking/research/2026-12-10/bfsi-use-case-enhancement-research.md",
       ".copilot-tracking/research/workshop-input/leancanvas.md"
     ],
-    "plan": [],
-    "critique": [],
-    "changes": [],
+    "plan": [
+      ".copilot-tracking/plans/2026-12-10/bfsi-use-case-enhancement-plan.md"
+    ],
+    "critique": [
+      ".copilot-tracking/reviews/plans/2026-12-10/bfsi-use-case-enhancement-plan-critique.md"
+    ],
+    "changes": [
+      ".copilot-tracking/changes/2026-12-10/bfsi-use-case-enhancement-changes.md"
+    ],
     "review": []
   },
   "confirmed_decisions": [
@@ -44,14 +50,44 @@
       "evidence": "This task is a direct, bounded /rpi-research request; no further phase progression was requested."
     },
     {
+      "decision": "Planning phase authorization",
+      "status": "confirmed",
+      "evidence": "The user explicitly invoked /rpi-plan. This authorizes planning work only; unresolved requirements, approvals, and external actions remain gated."
+    },
+    {
+      "decision": "User approval of workshop scope",
+      "status": "current",
+      "evidence": "User message 2026-12-10: \"We have everything approved, in-scope, with all assumed metrics and outcomes specified via your assistance\". Treat the currently documented scenarios, proposed thresholds, and assistant-stated assumptions as approved workshop-planning inputs, not as independently measured customer outcomes, verified API behavior, or proof of compliance."
+    },
+    {
+      "decision": "Workshop sequence",
+      "status": "authorized; sequential",
+      "evidence": "User requested to \"push through with the workshop, sequential as what was started off from this state\". Continue the documented single-team role order from the existing SME context, through PM, Design, Technical, and cross-role solution review. This does not authorize external tracker writes, production deployment, or publication."
+    },
+    {
+      "decision": "Workshop format",
+      "status": "single-team working assumption",
+      "evidence": "The current task describes one insurance-services assistant and one user outcome; the partner workshop guide makes the single-team role sequence the default for one cross-functional product team and one outcome. The multi-team format is not selected."
+    },
+    {
+      "decision": "Planning decision participation",
+      "status": "user-owned",
+      "evidence": "Manual RPI session; default per rpi-plan. No unresolved material decision was converted into an unsupported assumption."
+    },
+    {
+      "decision": "Planning critique",
+      "status": "standard; complete; initial verdict Revise; findings resolved",
+      "evidence": ".copilot-tracking/reviews/plans/2026-12-10/bfsi-use-case-enhancement-plan-critique.md returned one High and four Medium findings. The planning parent resolved all five directly in .copilot-tracking/plans/2026-12-10/bfsi-use-case-enhancement-plan.md. PC-001 adds a separate P06 publication-readiness phase after P05 solution validation; no second critique is run unless requested."
+    },
+    {
       "decision": "Output mode",
-      "status": "research-only",
-      "evidence": "The user requested an evidence-grounded lean canvas draft, with assumptions and unknowns explicit; no planning handoff or implementation recommendation was requested."
+      "status": "completed; superseded by explicit Plan request",
+      "evidence": "The research turn produced an evidence-grounded lean canvas draft. The later explicit /rpi-plan request authorizes planning, but does not approve implementation or unresolved requirements."
     },
     {
       "decision": "Research numbering",
       "status": "continue",
-      "evidence": "Continue from partner-workshop-assets-research.md: Q4+, F9+, C11+, D2+; no earlier W evidence IDs."
+      "evidence": "The research cycle ended at Q10-Q13, F15-F17, C21, U2, and D7-D9. The later user direction is recorded as U3/D10; the research and canvas now distinguish workshop approval from validated customer facts and measured results."
     },
     {
       "decision": "Source content handling",
@@ -61,29 +97,83 @@
     {
       "decision": "Canvas output",
       "status": "draft saved for human review",
-      "evidence": ".copilot-tracking/research/workshop-input/leancanvas.md; updated with the user-provided proposal, attributed details, explicit assumptions and unknowns, candidate metrics and costs for review, and follow-up prompts. Human review remains pending."
+      "evidence": ".copilot-tracking/research/workshop-input/leancanvas.md; updated with U1-U3, seven workshop-approved scenarios retaining their sample labels, ten workshop-approved goal thresholds retaining their proposed labels, explicit assumptions and unknowns, and human follow-up questions. GSIS identity and API authority remain unconfirmed; human review is pending."
+    },
+    {
+      "decision": "P01-T01 implementation status",
+      "status": "complete",
+      "evidence": "P01 and P01-T01 are checked in the plan. Research and canvas record U3 workshop approval and retain the evidence boundary. Content assertions passed for seven scenarios, ten target thresholds, workshop-only language, and valid state JSON. Markdown table formatting was unavailable in the host."
     },
     {
       "decision": "Planning Readiness",
-      "status": "Not ready",
-      "evidence": "Cycle 2 records U1 as a user-provided concept, not independent validation. The brief does not establish current customer pain, measured value, approved outcome metrics, commercial viability, transaction/access boundaries, or compliance evidence (U1, C14, C15)."
+      "status": "Ready for local workshop-artifact Implementation",
+      "evidence": "The initial standard critique is complete and every finding is resolved in the plan. User approval remains distinct from measured outcomes, API verification, control effectiveness, and compliance."
+    },
+    {
+      "decision": "Critique finding dispositions",
+      "status": "all five resolved",
+      "evidence": "PC-001 through PC-005 have planner-owned corrections recorded in .copilot-tracking/plans/2026-12-10/bfsi-use-case-enhancement-plan.md. The PC-001 correction adds a P05 publication-readiness plan under the approved .copilot-tracking/details/ root; the user may request a follow-up critique."
     },
     {
       "decision": "New user-provided use-case brief",
       "status": "current; research re-entry",
-      "evidence": "User supplied an insurance-services mobile assistant brief in the 2026-12-10 request, including member/public user scopes, English/Filipino interaction, approved knowledge with citations, personalized member tasks, Azure AI/RAG, SAP/ERP integration, and requested privacy, governance, safety, and audit controls. Treat the brief as user-provided and not independently verified."
-    }
-  ],
-  "blockers": [
+      "evidence": "U1 describes the proposed insurance-services assistant and requested controls. The new attachment Use Case.docx (U2) adds seven sample scenarios and ten proposed metric thresholds, and names GSIS in two cases. Both are user-provided and not independently verified."
+    },
     {
-      "id": "planning-readiness-unresolved",
-      "summary": "The proposed assistant has no validated current customer problem or impact, approved outcome measures or baselines, commercial evidence, confirmed transaction/access boundaries, or control/compliance assessment.",
-      "resolution": "Have the SME/PM provide approved problem, value, and metric evidence; confirm transaction/access scope; obtain qualified privacy/security review; then rerun research before a planning handoff."
+      "decision": "P02-T01 BRD artifact",
+      "status": "draft; content and traceability assertions passed; human review pending",
+      "evidence": ".copilot-tracking/brd-sessions/2026-12-10/bfsi-use-case-enhancement-brd.md; canonical template sections, draft metadata, five research finding references, ten valid open-question target phases, and FR-to-AC/BG traceability checked. YAML parsing and Markdown lint were unavailable."
+    },
+    {
+      "decision": "P02-T02 PRD artifact",
+      "status": "draft; content, target, provenance, and traceability assertions passed; human review pending",
+      "evidence": ".copilot-tracking/prd-sessions/2026-12-10/bfsi-use-case-enhancement-prd.md; seven goals map to BRD goals, five FRs and four NFRs are present, 13 acceptance criteria cover requirements, and ten target metrics preserve U2/U3 provenance. The four-week pilot window and operational definitions are proposals. YAML parsing and Markdown lint were unavailable."
+    },
+    {
+      "decision": "P02-T03 backlog outline",
+      "status": "draft; traceability and non-mutation assertions passed; human review pending",
+      "evidence": ".copilot-tracking/plans/2026-12-10/bfsi-use-case-enhancement-backlog-outline.md; includes UC01 as reversible D16 proposal, maps UC01-UC07 to PRD requirements and goals, identifies approved-content, bilingual, security/privacy, system, and measurement dependencies, and creates no tracker items."
+    },
+    {
+      "decision": "P03-T01 experience draft",
+      "status": "complete; draft for human review",
+      "evidence": ".copilot-tracking/ux-artifacts/bfsi-use-case-enhancement/insurance-services-assistant/prepare-handoff.md; covers UC01-UC07, required FR/NFR inputs, evidence limits, accessibility and RAI decision gates; targeted assertions passed; no human review, conformance, or RAI assessment is claimed."
+    },
+    {
+      "decision": "P03-T02 synthetic prototype",
+      "status": "complete; draft for human review",
+      "evidence": ".copilot-tracking/ux-artifacts/bfsi-use-case-enhancement/insurance-services-assistant/prototype.html; 14 browser assertions passed for bilingual response metadata, public/member boundaries, synthetic requested-field-only results, safe failures, transaction and escalation flows, mobile overflow, zero page errors, and zero outbound HTTP(S) requests."
+    },
+    {
+      "decision": "P04-T01 conceptual architecture",
+      "status": "complete; draft for human review",
+      "evidence": ".copilot-tracking/details/2026-12-10/bfsi-use-case-enhancement-architecture.md; conceptual request, retrieval, authorization, SAP/API, transaction, governance, failure, and telemetry paths mapped to PRD requirements; 17 content assertions and Mermaid trust-boundary checks passed; all unverified design decisions remain open."
+    },
+    {
+      "decision": "P04-T02 control and publication gates",
+      "status": "complete; draft for human review",
+      "evidence": ".copilot-tracking/details/2026-12-10/bfsi-use-case-enhancement-control-publication-gates.md; owner, evidence, and open status assigned for NFR-001 through NFR-004 control, accessibility, operational, and publication gates; 20 content assertions and three table consistency checks passed; no control or compliance claim is made."
+    },
+    {
+      "decision": "P05-T01 solution traceability matrix",
+      "status": "complete; draft for human review",
+      "evidence": ".copilot-tracking/details/2026-12-10/bfsi-use-case-enhancement-traceability-matrix.md; all seven scenarios, five FRs, four NFRs, 10 metric rows, and accountable gaps mapped; 31 assertions and five table consistency checks passed; no release or production claims are made."
+    },
+    {
+      "decision": "P05-T02 workshop handoff",
+      "status": "complete; draft for human review",
+      "evidence": ".copilot-tracking/details/2026-12-10/bfsi-use-case-enhancement-workshop-handoff.md; artifact register, evidence boundary, owner roles, open release gates, and next actions recorded; 14 assertions, 15 link checks, and two table checks passed; no human approval is inferred."
+    },
+    {
+      "decision": "P06-T01 publication readiness",
+      "status": "complete; draft for human review; publication readiness Not ready",
+      "evidence": ".copilot-tracking/details/2026-12-10/bfsi-use-case-enhancement-publication-readiness.md; current Microsoft guidance compared Managed Application, SaaS, Agent Builder organization catalog, and public Copilot plugin routes; product route remains open; account, tenant, package, commercial, and qualified-review evidence remain unverified; content, source, link, table, and unchecked-human-review assertions passed."
     }
   ],
+  "blockers": [],
   "next_action": {
-    "phase": "Research",
-    "action": "Await approved SME/PM evidence and qualified control review; rerun /rpi-research when evidence changes. No /rpi-plan handoff is eligible yet."
+    "phase": "Implement",
+    "action": "Await explicit /rpi-review request; full-plan implementation is complete, while publication and human-review gates remain open."
   },
   "prioritized_follow_ups": []
 }

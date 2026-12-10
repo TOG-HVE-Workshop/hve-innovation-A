@@ -1,0 +1,141 @@
+{
+  "prdFile": ".copilot-tracking/prd-sessions/2026-12-10/bfsi-use-case-enhancement-prd.md",
+  "prdId": "PRD-2026-12-10-001",
+  "documentVersion": "0.2.0",
+  "status": "draft",
+  "humanReviewRequired": true,
+  "lastAccessed": "2026-12-10T14:11:46.246+08:00",
+  "currentPhase": "Finalize",
+  "disclaimerShownAt": "2026-12-10T14:11:46.246+08:00",
+  "phaseHistory": [
+    {
+      "phase": "Assess",
+      "status": "complete",
+      "note": "Unique session context and evidence boundary identified."
+    },
+    {
+      "phase": "Discover",
+      "status": "complete",
+      "note": "Initiative and candidate scope were available from the user brief and existing workshop artifacts."
+    },
+    {
+      "phase": "Create",
+      "status": "complete",
+      "note": "Existing PRD identity and output path retained."
+    },
+    {
+      "phase": "Build",
+      "status": "complete",
+      "note": "Draft outline, requirements, metrics, and acceptance criteria prepared."
+    },
+    {
+      "phase": "Integrate",
+      "status": "complete",
+      "note": "Approved workshop research, draft BRD, session context, and UX artifacts referenced with evidence limits."
+    },
+    {
+      "phase": "Validate",
+      "status": "complete",
+      "note": "State JSON, required sections, identifiers, seven target rows, and local links validated; product and human review were not performed."
+    },
+    {
+      "phase": "Finalize",
+      "status": "in_progress",
+      "note": "Draft is ready for required human review; approval and sign-off have not been granted."
+    }
+  ],
+  "sessionContext": {
+    "sessionName": "hve-innovation-a",
+    "topic": "BFSI Use-Case Enhcnacement",
+    "date": "2026-12-10",
+    "evidenceLocation": ".copilot-tracking/research/workshop-input/",
+    "evidenceBoundary": "Use only evidence approved for this workshop and available at the evidence location. Use synthetic or public material for workshop exercises. Do not copy sensitive, confidential, regulated, or production evidence into the repository.",
+    "productionOutputRoots": {
+      "researchAndSessionContext": ".copilot-tracking/research/",
+      "businessRequirements": ".copilot-tracking/brd-sessions/",
+      "productRequirements": ".copilot-tracking/prd-sessions/",
+      "designEvidence": ".copilot-tracking/dt/",
+      "uxExperience": ".copilot-tracking/ux-artifacts/",
+      "implementationPlan": ".copilot-tracking/plans/",
+      "architectureAndPublicationNotes": ".copilot-tracking/details/",
+      "programArchitecture": ".copilot-tracking/architecture/",
+      "githubBacklog": ".copilot-tracking/github-issues/",
+      "multiTeamWork": [
+        ".copilot-tracking/teams/",
+        ".copilot-tracking/contracts/",
+        ".copilot-tracking/outcomes/",
+        ".copilot-tracking/security/"
+      ]
+    }
+  },
+  "questionsAsked": [],
+  "answeredQuestions": {
+    "initiative": "Insurance Services Conversational Assistant, as stated in the user brief and existing PRD.",
+    "targetUsers": "Public users and authenticated members are proposed; detailed segments and needs remain unvalidated.",
+    "workshopScope": "Seven sample scenarios and ten proposed targets are approved for workshop planning only.",
+    "releaseScope": "No MVP or first-release boundary is approved."
+  },
+  "referencesProcessed": [
+    {
+      "file": ".copilot-tracking/research/2026-12-10/hve-innovation-a-session-context.md",
+      "status": "analyzed",
+      "keyFindings": "Unique latest session context; evidence location, boundary, date, and applicable output root confirmed."
+    },
+    {
+      "file": ".copilot-tracking/research/2026-12-10/bfsi-use-case-enhancement-research.md",
+      "status": "analyzed",
+      "keyFindings": "U1-U3 and F13-F17 provide workshop scope and evidence limits; customer pain, targets, API authority, feasibility, and control effectiveness remain unverified."
+    },
+    {
+      "file": ".copilot-tracking/research/workshop-input/leancanvas.md",
+      "status": "analyzed",
+      "keyFindings": "Current approved workshop input distinguishes proposed customer segments, benefits, metrics, and assumptions from validated facts."
+    },
+    {
+      "file": ".copilot-tracking/brd-sessions/2026-12-10/bfsi-use-case-enhancement-brd.md",
+      "status": "analyzed",
+      "keyFindings": "Draft BRD v0.2.0 used as requirements input; not a signed-off handoff."
+    },
+    {
+      "file": ".copilot-tracking/ux-artifacts/bfsi-use-case-enhancement/insurance-services-assistant/prepare-handoff.md",
+      "status": "analyzed",
+      "keyFindings": "No observed user research or accessibility test; flows are design hypotheses and unresolved decisions are explicit."
+    },
+    {
+      "file": ".copilot-tracking/ux-artifacts/bfsi-use-case-enhancement/insurance-services-assistant/prototype.html",
+      "status": "reviewed-as-non-production-design-reference",
+      "keyFindings": "Shows simulated public/member modes, unsupported-answer and outage states, transaction preview/cancel/confirm, and escalation; no real authentication, AI, APIs, or production data."
+    },
+    {
+      "file": "Use Case.docx",
+      "status": "not-read-directly-outside-approved-evidence-location",
+      "keyFindings": "Used only through U2 in the latest research; original is not in the approved workshop-input location."
+    },
+    {
+      "file": ".copilot-tracking/prd-sessions/2026-12-10/bfsi-use-case-enhancement-prd.md",
+      "status": "revised-in-place",
+      "keyFindings": "Existing draft updated to a concise outline; PRD ID, goal IDs, and requirement IDs retained; unapproved pilot-window and percentile proposals removed."
+    }
+  ],
+  "nextActions": [
+    "Validate target users and sample problems with the partner SME.",
+    "Confirm member roles, data categories, APIs, source authority, and supported transaction scope.",
+    "Define metric baselines, denominators, owners, sources, methods, and measurement windows.",
+    "Set product-approved data/AI guardrails and failure/recovery behavior with qualified reviewers.",
+    "Confirm accessibility standard, mobile platforms, acceptance criteria, and test ownership.",
+    "Choose an MVP/release boundary and obtain product, business, technical, quality, and privacy/security review."
+  ],
+  "qualityChecks": [
+    "Draft remains marked for human review; no approval or quality-gate result is claimed.",
+    "All seven goals and ten proposed targets are retained as workshop goals, not measured outcomes.",
+    "BRD and research sources are linked; the U2 original is not read outside the approved evidence location.",
+    "Prototype behaviors are labeled as non-production design references, not approved requirements.",
+    "Unapproved four-week pilot and p95 proposals were removed; no measurement window or percentile is selected.",
+    "Structural validation passed; product validation and human review remain outstanding."
+  ],
+  "userPreferences": {
+    "detail-level": "concise",
+    "evidence-handling": "separate facts, assumptions, decisions, and open questions"
+  },
+  "recoveryNote": "No prior PRD state file existed. State was reconstructed from the existing draft and current session artifacts; prior question history was not inferred."
+}
