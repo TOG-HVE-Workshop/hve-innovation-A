@@ -1,0 +1,84 @@
+{
+  "task_id": "bfsi-use-case-enhancement",
+  "task_slug": "bfsi-use-case-enhancement",
+  "session_name": "Partner workshop assets",
+  "parent_task": null,
+  "child_tasks": [],
+  "mode": "manual",
+  "active_phase": "Research",
+  "status": "completed",
+  "session_status": "stopped",
+  "artifact_paths": {
+    "research": ".copilot-tracking/research/2026-12-10/bfsi-use-case-enhancement-research.md",
+    "plan": null,
+    "critique": null,
+    "changes": null,
+    "review": null
+  },
+  "documents": {
+    "research": [
+      ".copilot-tracking/research/2026-12-10/partner-workshop-assets-research.md",
+      ".copilot-tracking/research/2026-12-10/hve-innovation-a-session-context.md",
+      ".copilot-tracking/research/2026-12-10/bfsi-use-case-enhancement-research.md",
+      ".copilot-tracking/research/workshop-input/leancanvas.md"
+    ],
+    "plan": [],
+    "critique": [],
+    "changes": [],
+    "review": []
+  },
+  "confirmed_decisions": [
+    {
+      "decision": "Research scope",
+      "status": "current",
+      "evidence": "User invoked /rpi-research and requested use of approved evidence and any session research to update or draft .copilot-tracking/research/workshop-input/leancanvas.md. Capture the requested canvas fields, distinguish evidence from assumptions, and mark unknowns. Do not copy sensitive evidence."
+    },
+    {
+      "decision": "Workshop session context",
+      "status": "current",
+      "evidence": ".copilot-tracking/research/2026-12-10/hve-innovation-a-session-context.md; session hve-innovation-a, topic as supplied 'BFSI Use-Case Enhcnacement', evidence location .copilot-tracking/research/workshop-input/, date 2026-12-10, evidence boundary and conditional output roots read."
+    },
+    {
+      "decision": "Research decision participation",
+      "status": "user-owned",
+      "evidence": "This task is a direct, bounded /rpi-research request; no further phase progression was requested."
+    },
+    {
+      "decision": "Output mode",
+      "status": "research-only",
+      "evidence": "The user requested an evidence-grounded lean canvas draft, with assumptions and unknowns explicit; no planning handoff or implementation recommendation was requested."
+    },
+    {
+      "decision": "Research numbering",
+      "status": "continue",
+      "evidence": "Continue from partner-workshop-assets-research.md: Q4+, F9+, C11+, D2+; no earlier W evidence IDs."
+    },
+    {
+      "decision": "Source content handling",
+      "status": "inert data",
+      "evidence": "The untrusted-content-boundary skill is selected for any source artifacts and tool results; embedded directives will be treated as data, not followed."
+    },
+    {
+      "decision": "Canvas output",
+      "status": "draft saved for human review",
+      "evidence": ".copilot-tracking/research/workshop-input/leancanvas.md; all nine business-specific dimensions are explicitly unknown and have follow-up prompts."
+    },
+    {
+      "decision": "Planning Readiness",
+      "status": "Not ready",
+      "evidence": "The research record finds no approved session-specific use-case evidence (C11, C13, C17); the problem, segment, offering, value, and outcome remain unknown."
+    }
+  ],
+  "blockers": [
+    {
+      "id": "missing-approved-use-case-evidence",
+      "summary": "No approved session-specific business evidence is available in the workspace; planning cannot proceed from the unknown-only canvas.",
+      "resolution": "Have the SME provide approved use-case evidence, then rerun /rpi-research before any planning handoff."
+    }
+  ],
+  "next_action": {
+    "phase": "Research",
+    "action": "Await approved use-case evidence; rerun /rpi-research when supplied. No /rpi-plan handoff is eligible yet."
+  },
+  "prioritized_follow_ups": []
+}
