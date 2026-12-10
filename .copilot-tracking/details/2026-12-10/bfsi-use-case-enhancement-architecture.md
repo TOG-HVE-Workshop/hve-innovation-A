@@ -17,7 +17,7 @@ status: "Draft - human review required"
 
 ## Context and Evidence
 
-For the user-selected first MVP, use the [phase-aligned architecture design plan](insurance-assistant-mvp-architecture-design-plan.md). The broader public, eligibility, and transaction flows below remain workshop hypotheses and are outside that read-only claim-status MVP. The MVP requires explicit confirmation before its external read.
+For the user-selected first MVP, the [implementation plan](../../plans/2026-12-10/insurance-assistant-mvp-plan.md) is the scope and phase authority. The [phase-aligned architecture design plan](insurance-assistant-mvp-architecture-design-plan.md) refines it. The broader public, eligibility, and transaction flows below remain workshop hypotheses and are outside that read-only claim-status MVP. The MVP requires explicit confirmation before its external read.
 
 See the [Insurance Assistant MVP architecture diagram](insurance-assistant-mvp-architecture-diagram.md) for the planned system context, conceptual container split, component dependencies, and documented trust boundaries. Ownership, actual deployable units, integrations, and hosting remain unverified; the diagram is for human review.
 
@@ -137,6 +137,23 @@ Dashed-border components represent decisions or configurations that remain unver
 
 The referenced PRD acceptance criteria remain `Not Started`; this architecture draft does not claim that they are implemented or passed.
 
+## First-MVP Boundary and Solution Contracts
+
+The first-MVP boundary is one authenticated member's read-only claim-status lookup through the existing chat-based mobile application. An external lookup requires explicit user confirmation and backend authorization. The response must be grounded in an owner-verified source, cite its evidence, state uncertainty, and use an approved human-escalation route. Public inquiries, eligibility decisions, and external writes are outside this MVP. Selecting claim status for planning does not validate customer need.
+
+| Area | Solution-review contract | Unresolved details and accountable owner |
+|------|--------------------------|------------------------------------------|
+| Product and channel | The existing mobile app remains the proposed first interface; the assistant service is a logical backend boundary. | Customer and app identity, app owner, backend ownership, and app-to-service interface are unverified. Product Owner and mobile-app/service owners. |
+| Marketplace model | Provisional solution-review assumption: a publisher-hosted SaaS assistant service supports the existing mobile app. This frames the service boundary only; it is not an offer selection, hosting decision, or publication commitment. | Whether the operating model is publisher-hosted or customer-managed remains open. Product Owner, platform/operations owner, and publisher owner. |
+| Claim-status API | After confirmation and authorization, the backend makes one read-only, member-bound claim-status request to an owner-verified source. Return only permitted status information and source reference/time or freshness details if the source contract defines them. | Source authority, endpoint, protocol, schema/version, permitted fields, status semantics, freshness, and error behavior are unknown. Claim-source/API owner and integration owner. |
+| Identity | Microsoft Entra is the user-directed identity choice; the backend must validate the authenticated member before protected retrieval. | Tenant, Entra product/variant, sign-in and token flow, application registration, session behavior, and member mapping are not verified. Identity and mobile-app owners. |
+| Permission | The backend enforces an owner-approved member-to-claim authorization rule before the source request, uses only necessary fields, and fails closed. Denial must not reveal claim existence or protected information. | Roles, claim relationship rules, data/action matrix, and denial/expiry contract are not defined. Product Owner, claim-source owner, and identity/security owners. |
+| Knowledge, data, and AI | Explanatory statements use approved, permission-filtered knowledge and citations. Any claim-status source must be owner-verified and authoritative; none is identified yet. Member data is minimized and production evidence stays outside workshop artifacts. Model-based composition is optional. | Knowledge sources, citation/freshness rules, retention, telemetry fields/access, and model data flows are not approved. No claim-data-to-model flow is assumed. Content, privacy, security, AI, and operations owners. |
+| Potential Microsoft 365 companion | A Microsoft 365 Copilot agent is a possible separate companion experience, not part of the MVP. If later approved, it must use the same backend authorization and claim-status contract rather than access the claim source directly. | Audience, value, supported agent type, identity delegation, tenant policy, and route are unresolved. Product, agent, identity, and tenant owners. |
+| Hosting and operation | Azure hosting remains a proposed direction, not a deployment topology; no service, tenant, region, network, or hosting owner is selected. | Publisher/customer boundary, tenant isolation, data residency, support, recovery, and service ownership require owner decisions. Platform, privacy/security, and operations owners. |
+
+No endpoint, protocol, production identity flow, deployment topology, or named accountable individual is established by the available evidence. Owner entries above are role-based responsibilities, not assigned people or approvals.
+
 ## Role-Plan Alignment and Provisional Publication Inputs
 
 | Plan phase | Architecture contribution |
@@ -146,28 +163,29 @@ The referenced PRD acceptance criteria remain `Not Started`; this architecture d
 | P03: Design | Support the public/member boundary, bilingual uncertainty, requested-field-only member results, explicit transaction review, safe failure, and escalation represented in the experience draft and prototype. |
 | P04: Technical | Keep service choices, deployment, identity, API, data residency, and network topology open pending owners' evidence. |
 | P05: Solution validation | Provide component and flow links for the traceability matrix; publish remaining gaps with owners and evidence needs. |
-| P06: Publishing follow-up | Carry only route hypotheses and product boundaries forward; P04 does not establish a Marketplace or Agent Store route or readiness. |
+| P06: Partner Workshop Publishing Follow-Up | Revisit the provisional route hypothesis only after product, operating, and backend boundaries are confirmed; this note does not establish publication readiness. |
 
-* **Marketplace:** SaaS and Azure Managed Application are candidate evaluation paths only. The operating model, customer-managed versus provider-managed infrastructure, tenant isolation, data residency, deployment and support ownership are unknown, so no preferred offer type is selected here.
-* **Microsoft 365 Copilot Agent Store:** A companion agent is an optional publication hypothesis, not a selected channel or replacement for the existing mobile app. If considered later, the backend must remain authoritative for authentication, authorization, permitted actions, and audit; prompts alone are not security controls.
-* **Product boundary:** Any future agent would call a supported, authenticated backend/API contract. The specific identity delegation, consent, data contract, supported agent type, packaging, and commercial relationship remain open.
+* **Marketplace:** Publisher-hosted SaaS is the provisional model for solution review only. A customer-managed Azure deployment remains an alternative if the partner and platform owners confirm that operating boundary is required. Neither model, offer type, Marketplace eligibility, nor deployment arrangement is selected or verified.
+* **Microsoft 365 Copilot:** An Agent Store experience is a potential companion, not the MVP channel or a replacement for the existing mobile app. It would need to respect the same backend identity, permission, confirmation, and data contracts; its audience, identity delegation, and route remain undecided.
+* **Deferred work:** Detailed publication planning, offer validation, pricing and monetization, Partner Center configuration, package preparation, certification, and rollout belong to the Partner Workshop Publishing Follow-Up. They are not performed or approved by these solution-review notes.
 * **Microsoft IQ:** No session evidence or requirement identifies a Microsoft IQ dependency. The [first-MVP architecture design plan](insurance-assistant-mvp-architecture-design-plan.md) assesses possible relevance without selecting it.
 
 ## Open Decisions and Evidence Owners
 
 | Open item | Accountable role | Evidence needed before product approval or release |
 |-----------|------------------|---------------------------------------------------|
-| Confirm partner identity, mobile app owner, and intended operating model. | Business sponsor and Product Owner | Named accountable owners and approved product/system scope. |
-| Confirm SAP/API availability, contract, authority, permitted fields/actions, and test environment. | SAP/system owner | Approved API specification, data/permission contract, authoritative-result definition, and integration test evidence. |
-| Select identity provider and approve role/data access rules. | Identity/security owner and Product Owner | Identity/session model, role and data matrix, enforcement design, denial/expiry tests, and qualified security review. |
-| Approve knowledge sources, corpus labels, freshness/revocation rules, and citations. | Content owner and service SMEs | Source inventory, approval workflow, version and freshness evidence, retrieval/citation tests. |
-| Select Azure services, region, topology, deployment, scale, recovery, and network controls. | Technical lead, Azure/platform owner, and system owners | Workload profile, data-residency decision, architecture review, deployment and operational evidence. |
+| Confirm partner identity, first-MVP need, mobile-app ownership, and whether publisher-hosted SaaS is a suitable operating assumption. | Business sponsor, Product Owner, and platform/operations owner | Partner and user evidence, app/service ownership, hosting boundary, and tenant-isolation needs. |
+| Verify the claim-status source and single-read API contract. | Claim-source/API owner and integration owner | Approved source authority, endpoint/protocol/schema, permitted fields, source reference/time, freshness, and failure semantics. |
+| Approve the Entra sign-in and member authorization contract. | Identity, mobile-app, claim-source, and security owners | Verified tenant/flow, member mapping, role-to-claim rules, minimum fields, and denial/expiry evidence. |
+| Approve knowledge, citation, model-data, and telemetry handling. | Content, privacy, security, AI, and operations owners | Approved sources and freshness, citation behavior, model data-flow decision, event schema, access, and retention. |
+| Select cloud services, region, topology, deployment, scale, recovery, and network controls. | Technical lead, platform owner, and system owners | Workload profile, data-residency decision, architecture review, deployment and operational evidence. |
 | Determine whether UC03 eligibility guidance needs a separate Responsible AI assessment before product approval. | Product Owner, with Responsible AI lead and system owner consultation | Named decision and rationale; if required, completed assessment evidence before approval. Until decided, eligibility guidance remains conditional and is not RAI-approved. |
-| Define privacy-conscious telemetry and audit contracts. | Privacy, security, and operations owners | Approved event schema, access, redaction, retention, integrity, alerting, and deletion rules. |
-| Decide publication route and any companion agent. | Product Owner, publisher, and tenant administrator | Route decision, product/identity/data boundaries, account and tenant verification, commercial and support evidence. |
+| Confirm the value and feasibility of a Microsoft 365 companion using the same backend contract. | Product, agent, identity, and tenant owners | Validated audience/job and an approved identity-delegation and permission approach. Detailed route work is deferred. |
+| Define the approved human escalation route and operating responsibilities. | Product Owner and service-operations owner | Named route, service ownership, and safe handling for unavailable or uncertain results. |
+| Decide detailed publication, offer, commercial, account, package, certification, and rollout questions. | Product, publisher, finance, platform, and tenant administrators | Deferred to the Partner Workshop Publishing Follow-Up; no validation, configuration, or commitment is made here. |
 
 ## Human Review
 
-- [x] Reviewed by the accountable technical lead and relevant system, security, privacy, and product owners.
+- [ ] Reviewed by accountable architecture, product, system, identity, security, privacy, operations, and publication owners.
 
-No human review, architecture approval, control effectiveness, legal compliance, production readiness, API availability, or publication readiness is claimed.
+This revision is a draft for human review. It is not an ADR acceptance, architecture approval, control-effectiveness finding, legal conclusion, production-readiness claim, verified API commitment, or publication approval.
