@@ -61,24 +61,29 @@
     {
       "decision": "Canvas output",
       "status": "draft saved for human review",
-      "evidence": ".copilot-tracking/research/workshop-input/leancanvas.md; all nine business-specific dimensions are explicitly unknown and have follow-up prompts."
+      "evidence": ".copilot-tracking/research/workshop-input/leancanvas.md; updated with the user-provided proposal, attributed details, explicit assumptions and unknowns, candidate metrics and costs for review, and follow-up prompts. Human review remains pending."
     },
     {
       "decision": "Planning Readiness",
       "status": "Not ready",
-      "evidence": "The research record finds no approved session-specific use-case evidence (C11, C13, C17); the problem, segment, offering, value, and outcome remain unknown."
+      "evidence": "Cycle 2 records U1 as a user-provided concept, not independent validation. The brief does not establish current customer pain, measured value, approved outcome metrics, commercial viability, transaction/access boundaries, or compliance evidence (U1, C14, C15)."
+    },
+    {
+      "decision": "New user-provided use-case brief",
+      "status": "current; research re-entry",
+      "evidence": "User supplied an insurance-services mobile assistant brief in the 2026-12-10 request, including member/public user scopes, English/Filipino interaction, approved knowledge with citations, personalized member tasks, Azure AI/RAG, SAP/ERP integration, and requested privacy, governance, safety, and audit controls. Treat the brief as user-provided and not independently verified."
     }
   ],
   "blockers": [
     {
-      "id": "missing-approved-use-case-evidence",
-      "summary": "No approved session-specific business evidence is available in the workspace; planning cannot proceed from the unknown-only canvas.",
-      "resolution": "Have the SME provide approved use-case evidence, then rerun /rpi-research before any planning handoff."
+      "id": "planning-readiness-unresolved",
+      "summary": "The proposed assistant has no validated current customer problem or impact, approved outcome measures or baselines, commercial evidence, confirmed transaction/access boundaries, or control/compliance assessment.",
+      "resolution": "Have the SME/PM provide approved problem, value, and metric evidence; confirm transaction/access scope; obtain qualified privacy/security review; then rerun research before a planning handoff."
     }
   ],
   "next_action": {
     "phase": "Research",
-    "action": "Await approved use-case evidence; rerun /rpi-research when supplied. No /rpi-plan handoff is eligible yet."
+    "action": "Await approved SME/PM evidence and qualified control review; rerun /rpi-research when evidence changes. No /rpi-plan handoff is eligible yet."
   },
   "prioritized_follow_ups": []
 }
